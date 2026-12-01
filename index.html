@@ -4,769 +4,722 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ODD Studio — تصميم بوثات وفعاليات</title>
-<meta name="description" content="ODD Studio — ستوديو تصميم بوثات المعارض والفعاليات في مصر. Odd thinking... on point things.">
-<meta name="theme-color" content="#060606">
+<meta name="description" content="ODD Studio — exhibition booth & event design studio, Egypt. Odd thinking... on point things.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="ODD Studio">
+<meta property="og:description" content="Odd thinking... on point things. Exhibition booths & events — Egypt.">
+<meta property="og:image" content="assets/thumbs/pepsi-booth.webp">
 <link rel="icon" href="assets/odd-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800;900&family=Unbounded:wght@400;600;800;900&display=swap">
 <style>
-/* Layout: loader → top bar → sticky nav → metallic hero (red pill = the O) → service hub → marquee → numbered work grid + project viewer → about → process → services → contact. One dark look, red from the ODD logo. */
+/* Concept: the ODD logo is the layout. Pill = red, D = a window onto the work.
+   Hero logo-windows → crossing site tapes → featured drag strip → expo-stand grid → red stats floor → services → contact. */
 :root {
-  --bg: #060606;
-  --bg-2: #0d0d0e;
-  --card: #111113;
-  --line: rgba(255,255,255,.08);
-  --line-2: rgba(255,255,255,.14);
-  --fg: #f2f2f0;
-  --muted: #8d8d8a;
-  --red: #ff4545;           /* ODD pill */
-  --red-2: #ff6b5a;
-  --red-deep: #c92a2a;
-  --glow: rgba(255,69,69,.35);
-  --font-ar: "Alexandria", "Segoe UI", Tahoma, sans-serif;
-  --font-en: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --ink: #0a0a0a;
+  --ink-2: #141414;
+  --ink-3: #1e1e1e;
+  --paper: #f3f1ec;
+  --muted: #8f8d88;
+  --line: rgba(243,241,236,.1);
+  --red: #ff4545;
+  --font-d: "Unbounded", "Arial Black", sans-serif;
+  --font-b: "Alexandria", "Segoe UI", Tahoma, sans-serif;
   --pill: 999px;
-  --max: 1240px;
+  --max: 1400px;
   --gl: max(20px, env(safe-area-inset-left, 0px));
   --gr: max(20px, env(safe-area-inset-right, 0px));
+  --ease: cubic-bezier(.2,.8,.2,1);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 400 16px/1.75 var(--font-ar);
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-html[lang="en"] body { font-family: var(--font-en); line-height: 1.6; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 16px/1.7 var(--font-b); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body.locked { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+::selection { background: var(--red); color: #fff; }
 .wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
-.en { font-family: var(--font-en); }
-.metal {
-  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 38%, #8a8a8a 62%, #e9e9e9 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.lat { font-family: var(--font-d); direction: ltr; unicode-bidi: isolate; }
+.tag { font: 500 12px/1 var(--font-b); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+html[lang="en"] .tag { font-family: var(--font-d); font-size: 10.5px; letter-spacing: .18em; }
 
-/* ---------- Loader ---------- */
-.loader {
-  position: fixed; inset: 0; z-index: 100; background: var(--bg);
-  display: grid; place-items: center; overflow: hidden;
-  transition: opacity .6s ease, visibility .6s;
+/* ---------- Cursor (desktop) ---------- */
+.cursor { position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none; display: none; }
+.cursor i {
+  display: grid; place-items: center; width: 26px; height: 12px; border-radius: var(--pill); background: var(--red);
+  transform: translate(-50%, -50%); transition: width .35s var(--ease), height .35s var(--ease);
+  font: 700 0px/1 var(--font-b); color: #fff; white-space: nowrap; overflow: hidden;
 }
-.loader.done { opacity: 0; visibility: hidden; }
-.loader::before {
-  content: ""; position: absolute; inset: 0;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(circle at 50% 45%, #000 0, transparent 60%);
-  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0, transparent 60%);
-}
-.loader::after {
-  content: ""; position: absolute; left: 50%; bottom: -30vh; width: 90vw; height: 60vh; transform: translateX(-50%);
-  background: radial-gradient(ellipse, rgba(255,69,69,.25), transparent 65%);
-}
-.loader-in { position: relative; z-index: 1; width: min(340px, 80vw); display: grid; justify-items: center; gap: 26px; }
-.tile {
-  width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center;
-  background: linear-gradient(160deg, #222 0%, #0c0c0c 100%);
-  border: 1px solid var(--line-2);
-  box-shadow: 0 0 60px var(--glow), inset 0 1px 0 rgba(255,255,255,.08);
-  position: relative;
-}
-.tile::before { content: ""; position: absolute; top: -1px; left: 25%; right: 25%; height: 2px; background: linear-gradient(90deg, transparent, var(--red), transparent); }
-.tile img { width: 64px; }
-.loader-name { font: 600 12px/1 var(--font-en); letter-spacing: .5em; color: #cfcfcf; padding-inline-start: .5em; }
-.loader-bar { width: 100%; height: 2px; background: var(--line); position: relative; overflow: hidden; }
-.loader-bar i { position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: linear-gradient(90deg, var(--red-deep), var(--red)); }
-html[dir="rtl"] .loader-bar i { inset-inline-start: auto; inset-inline-end: auto; left: 0; }
-.loader-row { width: 100%; display: flex; justify-content: space-between; font: 500 10px/1 var(--font-en); letter-spacing: .2em; color: var(--muted); direction: ltr; }
-.loader-row b { color: var(--fg); font-variant-numeric: tabular-nums; }
-.loader-pct {
-  position: absolute; right: 4vw; bottom: -4vh; z-index: 1; direction: ltr;
-  font: 700 clamp(120px, 26vw, 300px)/1 var(--font-en); color: transparent;
-  -webkit-text-stroke: 1px rgba(255,255,255,.12); font-variant-numeric: tabular-nums;
-}
-.loader-pct span { color: var(--red); -webkit-text-stroke: 0; font-size: .35em; }
+.cursor.big i { width: 96px; height: 44px; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
 
-/* ---------- Top bar + nav ---------- */
-.topbar { border-bottom: 1px solid var(--line); font-size: 12.5px; color: #cfcfcf; }
-.topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; }
-.topbar a { display: inline-flex; align-items: center; gap: 8px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(255,69,69,.18); animation: pulse 2s infinite; flex-shrink: 0; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(255,69,69,0); } }
-.nav {
-  position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(6,6,6,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand img { height: 20px; width: auto; }
-.nav-links { display: flex; gap: clamp(16px, 3vw, 36px); font-size: 14.5px; color: #d6d6d6; }
-.nav-links a { transition: color .2s; }
-.nav-links a:hover { color: var(--red); }
-.nav-end { display: flex; align-items: center; gap: 10px; }
-.lang { display: flex; padding: 4px; border-radius: var(--pill); background: var(--card); border: 1px solid var(--line); direction: ltr; }
-.lang button { border: 0; background: transparent; cursor: pointer; font: 600 12px/1 var(--font-en); padding: 8px 12px; border-radius: var(--pill); color: var(--muted); }
-.lang button[aria-pressed="true"] { background: linear-gradient(135deg, var(--red-2), var(--red-deep)); color: #fff; }
-.lang button.ar { font-family: var(--font-ar); }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; justify-content: center;
-  padding: 14px 24px; border-radius: var(--pill); font-weight: 600; font-size: 15px; cursor: pointer;
-  border: 1px solid var(--line-2); background: rgba(255,255,255,.03); transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-.btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.3); }
-.btn.red { border: 0; color: #fff; background: linear-gradient(135deg, var(--red-2) 0%, var(--red) 45%, var(--red-deep) 100%); box-shadow: 0 10px 30px -8px var(--glow), inset 0 1px 0 rgba(255,255,255,.25); }
-.btn.red:hover { box-shadow: 0 14px 40px -8px rgba(255,69,69,.6), inset 0 1px 0 rgba(255,255,255,.25); }
-.btn.sm { padding: 11px 20px; font-size: 14px; }
+/* ---------- Nav ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.nav.solid { background: rgba(10,10,10,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.nav .logo img { height: 22px; width: auto; }
+.nav-links { display: flex; gap: 6px; padding: 5px; border-radius: var(--pill); background: rgba(20,20,20,.7); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.nav-links a { padding: 8px 16px; border-radius: var(--pill); font-size: 14px; color: #cfccc5; transition: background .25s, color .25s; }
+.nav-links a:hover { background: var(--paper); color: var(--ink); }
+.nav-end { display: flex; gap: 8px; align-items: center; }
+.lang { border: 1px solid var(--line); background: rgba(20,20,20,.7); border-radius: var(--pill); padding: 5px 14px; cursor: pointer; font: 600 13px/1.6 var(--font-b); }
+.lang:hover { border-color: var(--paper); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: var(--pill); font-weight: 700; font-size: 15px; border: 1.5px solid var(--paper); cursor: pointer; background: transparent; transition: background .25s, color .25s, border-color .25s; }
+.btn:hover { background: var(--paper); color: var(--ink); }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.red:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.btn.sm { padding: 9px 18px; font-size: 14px; }
+.btn .arr { display: inline-block; transition: transform .3s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+html[dir="rtl"] .btn .arr { transform: scaleX(-1); }
+html[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(4px); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 10%, transparent 70%);
-}
-.beam {
-  position: absolute; top: -20%; left: -6%; width: 34vw; height: 120%; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,90,80,.55), rgba(255,69,69,.08) 60%, transparent);
-  filter: blur(40px); transform: rotate(-32deg); transform-origin: top; opacity: .55;
-  animation: beam 7s ease-in-out infinite alternate;
-}
-@keyframes beam { to { opacity: .85; transform: rotate(-28deg); } }
-.hero .wrap { position: relative; padding-block: clamp(56px, 9vw, 110px) clamp(40px, 6vw, 72px); display: grid; justify-items: center; text-align: center; gap: 26px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 10px; padding: 7px 8px 7px 16px; border-radius: var(--pill);
-  border: 1px solid var(--line-2); background: rgba(17,17,19,.8); font-size: 13.5px; color: #d9d9d9;
-}
-html[dir="rtl"] .chip { padding: 7px 16px 7px 8px; }
-.chip b { font: 700 12px/1 var(--font-en); color: #fff; background: linear-gradient(135deg, var(--red-2), var(--red-deep)); padding: 6px 10px; border-radius: var(--pill); }
-.title { direction: ltr; display: grid; gap: .04em; font: 700 clamp(64px, 15vw, 196px)/.86 var(--font-en); letter-spacing: -.045em; margin: 6px 0 0; }
-.title .row { display: flex; align-items: center; justify-content: center; gap: .06em; position: relative; }
-.pill-o {
-  width: 1.32em; height: .72em; border-radius: var(--pill); flex-shrink: 0;
-  background: linear-gradient(180deg, #ff6a6a, var(--red) 55%, #d93232);
-  box-shadow: 0 0 .5em rgba(255,69,69,.45), inset 0 .04em 0 rgba(255,255,255,.35);
-  position: relative; margin-inline-end: .04em;
-}
-.title .sup { position: absolute; top: .02em; right: -.1em; font-size: .1em; letter-spacing: 0; color: var(--red); font-weight: 500; }
-.title .side {
-  position: absolute; left: -.05em; top: 50%; transform: translate(-100%, -50%);
-  font: 500 clamp(9px, 1vw, 12px)/1.5 var(--font-en); letter-spacing: .3em; color: var(--muted); text-align: right;
-  padding-inline-end: 14px; border-right: 1px solid var(--red);
-}
-.title .row2 { font-size: .62em; letter-spacing: .02em; }
-.hero-rule { width: min(620px, 80%); height: 1px; background: linear-gradient(90deg, transparent, var(--red), transparent); opacity: .7; }
-.tagline { font: 500 clamp(13px, 1.6vw, 17px)/1 var(--font-en); letter-spacing: .28em; color: #e6e6e6; direction: ltr; }
-.tagline i { color: var(--red); font-style: normal; letter-spacing: .3em; }
-.lead { max-width: 56ch; margin: 0; font-size: clamp(16px, 1.8vw, 19px); color: #bdbdbb; font-weight: 300; text-wrap: balance; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero { position: relative; padding-top: calc(env(safe-area-inset-top, 0px) + 110px); padding-bottom: clamp(48px, 7vw, 90px); overflow: hidden; }
+.hero-meta { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(22px, 3.5vw, 44px); }
+.hero-meta p { margin: 0; max-width: 34ch; font-size: clamp(15px, 1.5vw, 18px); color: #cfccc5; font-weight: 300; }
+.hero-meta .loc { display: flex; align-items: center; gap: 10px; }
+.live { width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: live 2s infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(255,69,69,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,69,69,0); } }
 
-/* ---------- Hub ---------- */
-.hub { position: relative; }
-.hub .wrap { position: relative; height: clamp(300px, 34vw, 380px); }
-.hub-frame { position: absolute; inset: 0 var(--gr) 0 var(--gl); border: 1px solid var(--line); border-radius: 26px; overflow: hidden;
-  background: radial-gradient(circle at 50% 55%, rgba(255,69,69,.22), transparent 45%), var(--bg-2); }
-.hub svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hub svg path { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1; }
-.hub svg path.hot { stroke: url(#hubGrad); stroke-width: 1.4; stroke-dasharray: 6 10; animation: flow 2.4s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -64; } }
-.hub-node {
-  position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; text-align: center;
-  width: 76px; height: 76px; border-radius: 18px; background: linear-gradient(160deg, #1c1c1e, #0d0d0e);
-  border: 1px solid var(--line-2); font: 700 13px/1.2 var(--font-en); color: #dcdcdc; letter-spacing: .04em;
-}
-.hub-node small { display: block; font: 400 10.5px/1.2 var(--font-ar); color: var(--muted); margin-top: 3px; letter-spacing: 0; }
-html[lang="en"] .hub-node small { font-family: var(--font-en); }
-.hub-core { width: 124px; height: 124px; border-radius: 28px; box-shadow: 0 0 80px rgba(255,69,69,.45), inset 0 1px 0 rgba(255,255,255,.08); }
-.hub-core img { width: 84px; }
+/* The logo, built as layout */
+.mark { direction: ltr; display: grid; grid-template-columns: 1.22fr 1fr 1fr; gap: clamp(8px, 1.6vw, 22px); height: clamp(96px, 22vw, 300px); }
+.mark > * { position: relative; overflow: hidden; }
+.m-pill { border-radius: var(--pill); background: var(--red); display: grid; place-items: center; }
+.m-pill span { font: 800 clamp(11px, 1.3vw, 17px)/1.3 var(--font-d); color: var(--ink); letter-spacing: .06em; text-align: center; }
+.m-d { border-radius: 0 var(--pill) var(--pill) 0; background: var(--ink-3); }
+.m-d::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: clamp(8px, 1.6vw, 22px) solid var(--paper); pointer-events: none; z-index: 2; }
+.m-d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1.2s ease, transform 6s linear; }
+.m-d img.on { opacity: 1; transform: scale(1); }
+.m-d .cap { position: absolute; z-index: 3; bottom: 14%; right: 18%; font: 600 11px/1 var(--font-d); background: var(--ink); color: var(--paper); padding: 6px 10px; border-radius: var(--pill); white-space: nowrap; }
+.intro .m-pill { animation: popX .9s var(--ease) both; }
+.intro .m-d { animation: popY .9s var(--ease) both; }
+.intro .m-d:nth-child(2) { animation-delay: .12s; }
+.intro .m-d:nth-child(3) { animation-delay: .24s; }
+@keyframes popX { from { transform: scaleX(.2); } }
+@keyframes popY { from { transform: translateY(40%); opacity: 0; } }
 
-/* ---------- Marquee ---------- */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; margin-top: clamp(40px, 6vw, 72px); direction: ltr; }
-.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee span { display: inline-flex; align-items: center; gap: 34px; padding-inline-end: 34px; font: 600 clamp(22px, 3.2vw, 40px)/1.2 var(--font-ar); color: #6f6f6d; white-space: nowrap; }
-html[lang="en"] .marquee span { font-family: var(--font-en); }
-.marquee span::after { content: ""; width: 34px; height: 14px; border-radius: var(--pill); background: var(--red); box-shadow: 0 0 18px var(--glow); }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.headline { margin: clamp(26px, 4vw, 52px) 0 0; display: grid; gap: 6px; }
+.headline .en-line { font: 900 clamp(30px, 6.6vw, 96px)/.95 var(--font-d); letter-spacing: -.03em; text-transform: uppercase; direction: ltr; text-align: left; }
+html[dir="rtl"] .headline .en-line { text-align: right; }
+.headline .en-line .dots { color: var(--red); letter-spacing: .05em; }
+.headline .en-line .out { color: transparent; -webkit-text-stroke: 1.5px var(--paper); }
+.headline .ar-line { font: 800 clamp(22px, 3.6vw, 48px)/1.3 var(--font-b); color: #cfccc5; }
+.headline .ar-line b { color: var(--red); font-weight: 800; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3vw, 36px); align-items: center; }
+.scroll-cue { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.scroll-cue i { width: 22px; height: 36px; border: 1.5px solid var(--muted); border-radius: var(--pill); position: relative; }
+.scroll-cue i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; margin-left: -2px; border-radius: 4px; background: var(--red); animation: cue 1.8s infinite; }
+@keyframes cue { 60% { transform: translateY(12px); opacity: 0; } }
+
+/* ---------- Tapes ---------- */
+.tapes { position: relative; height: clamp(150px, 16vw, 220px); overflow: hidden; direction: ltr; }
+.tape { position: absolute; left: -5%; width: 110%; display: flex; overflow: hidden; padding-block: 14px; }
+.tape.a { top: 22%; background: var(--red); color: var(--ink); transform: rotate(-3.5deg); z-index: 2; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.tape.b { top: 36%; background: var(--paper); color: var(--ink); transform: rotate(2.5deg); }
+.tape-track { display: flex; flex-shrink: 0; animation: tape 38s linear infinite; }
+.tape.b .tape-track { animation-direction: reverse; animation-duration: 46s; }
+.tape span { display: inline-flex; align-items: center; gap: 26px; padding-inline-end: 26px; font: 800 clamp(16px, 2.2vw, 28px)/1.2 var(--font-d); text-transform: uppercase; white-space: nowrap; }
+.tape.b span { font-family: var(--font-b); font-weight: 800; text-transform: none; }
+html[lang="en"] .tape.b span { font-family: var(--font-d); text-transform: uppercase; }
+.tape span::after { content: ""; width: 30px; height: 12px; border-radius: var(--pill); background: var(--ink); }
+.tape.b span::after { background: var(--red); }
+@keyframes tape { to { transform: translateX(-100%); } }
 
 /* ---------- Section heads ---------- */
-section { scroll-margin-top: 70px; }
-.sec { padding-block: clamp(70px, 10vw, 130px); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--red); font-size: 14px; font-weight: 500; }
-.eyebrow::before { content: ""; width: 22px; height: 9px; border-radius: var(--pill); background: var(--red); }
-h2 { margin: 14px 0 0; font: 700 clamp(32px, 5.4vw, 64px)/1.15 var(--font-ar); letter-spacing: -.01em; text-wrap: balance; }
-html[lang="en"] h2 { font-family: var(--font-en); letter-spacing: -.03em; }
-.sec-lead { max-width: 60ch; color: #a9a9a7; margin: 16px 0 0; font-weight: 300; }
+.sec { padding-block: clamp(70px, 10vw, 140px); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec-head h2 { margin: 10px 0 0; font: 800 clamp(34px, 6vw, 80px)/1.05 var(--font-b); letter-spacing: -.01em; text-wrap: balance; }
+html[lang="en"] .sec-head h2 { font-family: var(--font-d); font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; }
+.sec-head h2 .r { color: var(--red); }
+.sec-head p { margin: 14px 0 0; max-width: 52ch; color: #b9b6b0; font-weight: 300; }
+.num-tag { display: inline-flex; gap: 10px; align-items: center; }
+.num-tag::before { content: ""; width: 26px; height: 11px; border-radius: var(--pill); background: var(--red); }
 
-/* ---------- Work ---------- */
-.work-head { display: grid; gap: 28px; margin-bottom: 36px; }
-.filters { display: flex; flex-wrap: wrap; gap: 10px; }
-.filters button {
-  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 18px; border-radius: var(--pill);
-  border: 1px solid var(--line-2); background: var(--card); font-size: 14px; transition: border-color .2s, background .2s;
+/* ---------- Featured strip ---------- */
+.strip { display: flex; gap: clamp(12px, 1.6vw, 20px); overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gl) var(--gr); padding-bottom: 6px; scrollbar-width: none; cursor: grab; }
+.strip::-webkit-scrollbar { display: none; }
+.strip.drag { cursor: grabbing; scroll-snap-type: none; }
+.feat {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: 0 0 auto; width: min(78vw, 820px); aspect-ratio: 16 / 10; position: relative;
+  border-radius: 26px; overflow: hidden; scroll-snap-align: start; background: var(--ink-2);
 }
-.filters button span { font: 600 12px/1 var(--font-en); color: var(--muted); background: rgba(255,255,255,.06); padding: 4px 8px; border-radius: var(--pill); }
-.filters button:hover { border-color: rgba(255,255,255,.3); }
-.filters button[aria-pressed="true"] { background: linear-gradient(135deg, var(--red-2), var(--red-deep)); border-color: transparent; color: #fff; }
-.filters button[aria-pressed="true"] span { background: rgba(0,0,0,.2); color: #fff; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; grid-auto-flow: dense; }
-.card {
-  all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; border-radius: 20px;
-  background: var(--card); border: 1px solid var(--line); aspect-ratio: 16 / 11; max-width: 100%;
-  transition: border-color .3s, transform .3s;
-}
-.card.big { grid-column: span 2; grid-row: span 2; }
-.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.88)); }
-.card:hover { border-color: rgba(255,69,69,.5); }
+.feat:nth-child(even) { border-radius: 0 var(--pill) var(--pill) 0; width: min(70vw, 720px); }
+html[dir="rtl"] .feat:nth-child(even) { border-radius: var(--pill) 0 0 var(--pill); }
+.feat img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); pointer-events: none; }
+.feat:hover img { transform: scale(1.05); }
+.feat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.85), transparent 50%); }
+.feat:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+.feat .f-info { position: absolute; z-index: 1; inset-inline: clamp(18px, 3vw, 36px); bottom: clamp(16px, 2.6vw, 30px); display: flex; justify-content: space-between; align-items: end; gap: 14px; }
+.feat h3 { margin: 0; font: 800 clamp(20px, 3vw, 40px)/1.05 var(--font-d); letter-spacing: -.03em; text-transform: uppercase; direction: ltr; }
+.feat .stand { font: 600 12px/1 var(--font-b); background: var(--red); color: #fff; padding: 8px 12px; border-radius: var(--pill); white-space: nowrap; }
+.strip-nav { display: flex; gap: 8px; }
+.round { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--paper); background: transparent; cursor: pointer; display: grid; place-items: center; font-size: 20px; transition: background .25s, color .25s; }
+.round:hover { background: var(--paper); color: var(--ink); }
+html[dir="rtl"] .strip-nav .round { transform: scaleX(-1); }
+
+/* ---------- Expo grid ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { cursor: pointer; display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px; border-radius: var(--pill); border: 1.5px solid var(--line); background: transparent; font-size: 14px; font-weight: 500; transition: border-color .2s, background .2s, color .2s; }
+.filters button sup { font: 600 10px/1 var(--font-d); color: var(--muted); }
+.filters button:hover { border-color: var(--paper); }
+.filters button[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.filters button[aria-pressed="true"] sup { color: var(--red); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 23vw, 330px); gap: clamp(10px, 1.4vw, 18px); grid-auto-flow: dense; }
+.card { all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; border-radius: 20px; background: var(--ink-2); min-width: 0; }
+.card.wide { grid-column: span 2; }
+.card.tall { grid-row: span 2; }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.9) 0%, transparent 45%); }
 .card:hover img { transform: scale(1.06); }
 .card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.card .num { position: absolute; z-index: 1; top: 14px; inset-inline-end: 14px; font: 700 12px/1 var(--font-en); background: rgba(10,10,10,.7); backdrop-filter: blur(6px); border: 1px solid var(--line-2); padding: 7px 10px; border-radius: var(--pill); }
-.card .vid { position: absolute; z-index: 1; top: 14px; inset-inline-start: 14px; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; background: rgba(10,10,10,.7); backdrop-filter: blur(6px); padding: 6px 10px; border-radius: var(--pill); }
-.card .vid::before { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 8px solid var(--red); }
-html[dir="rtl"] .card .vid::before { border-inline-start: 0; border-inline-end: 8px solid var(--red); }
-.card .info { position: absolute; z-index: 1; inset-inline: 18px; bottom: 16px; display: grid; gap: 2px; }
-.card h3 { margin: 0; font: 700 clamp(16px, 1.6vw, 20px)/1.3 var(--font-en); direction: ltr; text-align: start; }
+.card .stand { position: absolute; z-index: 1; top: 14px; inset-inline-start: 14px; font: 600 10.5px/1 var(--font-d); letter-spacing: .08em; padding: 7px 10px; border-radius: var(--pill); background: rgba(10,10,10,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); direction: ltr; }
+.card .c-info { position: absolute; z-index: 1; inset-inline: 18px; bottom: 16px; display: grid; gap: 4px; }
+.card h3 { margin: 0; font: 800 clamp(15px, 1.5vw, 20px)/1.15 var(--font-d); letter-spacing: -.02em; text-transform: uppercase; direction: ltr; text-align: left; }
 html[dir="rtl"] .card h3 { text-align: right; }
-.card.big h3 { font-size: clamp(22px, 2.8vw, 34px); }
-.card .kind { font-size: 13px; color: #bdbdbb; }
+.card.wide h3, .card.tall h3 { font-size: clamp(20px, 2.4vw, 32px); }
+.card .meta { font-size: 13px; color: #c9c6bf; }
+.card .meta b { color: var(--red); font-weight: 500; }
 
-/* ---------- Viewer ---------- */
-.viewer { position: fixed; inset: 0; z-index: 80; background: rgba(6,6,6,.97); overflow-y: auto; overscroll-behavior: contain; }
-.viewer-bar { position: sticky; top: 0; z-index: 2; background: rgba(6,6,6,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-.viewer-bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-block: 12px; }
-.viewer-t { min-width: 0; display: flex; align-items: center; gap: 12px; }
-.viewer-t .num { font: 700 12px/1 var(--font-en); background: linear-gradient(135deg, var(--red-2), var(--red-deep)); padding: 8px 10px; border-radius: var(--pill); flex-shrink: 0; }
-.viewer-t h3 { margin: 0; font: 700 clamp(17px, 2.4vw, 26px)/1.2 var(--font-en); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.viewer-t small { color: var(--muted); font-size: 13px; white-space: nowrap; }
-.viewer-act { display: flex; gap: 8px; flex-shrink: 0; }
-.viewer-body .wrap { max-width: 1160px; padding-block: 22px 60px; display: grid; gap: 14px; }
-.viewer-body img { width: 100%; height: auto; border-radius: 14px; background: var(--card); }
-.next {
-  all: unset; box-sizing: border-box; cursor: pointer; margin-top: 20px; padding: clamp(24px, 4vw, 44px); border-radius: 22px;
-  border: 1px solid var(--line-2); background: radial-gradient(circle at 85% 50%, rgba(255,69,69,.22), transparent 50%), var(--card);
-  display: grid; gap: 8px; transition: border-color .3s;
-}
-.next:hover { border-color: rgba(255,69,69,.55); }
-.next strong { font: 700 clamp(22px, 4vw, 44px)/1.1 var(--font-en); direction: ltr; text-align: start; }
-html[dir="rtl"] .next strong { text-align: right; }
-.next span { color: var(--red); font-size: 14px; }
-
-/* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.about-copy p { margin: 18px 0 0; color: #b4b4b2; font-weight: 300; max-width: 60ch; }
-.about-copy p.big { color: var(--fg); font-weight: 600; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.6; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.tags span { font: 500 12.5px/1 var(--font-en); padding: 10px 14px; border-radius: var(--pill); background: var(--card); border: 1px solid var(--line); }
-.about-art { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
-.about-art::before {
-  content: "ODD"; position: absolute; z-index: 1; top: 6%; left: 0; right: 0; text-align: center; pointer-events: none;
-  font: 700 clamp(80px, 13vw, 170px)/1 var(--font-en); color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.35); letter-spacing: -.03em;
-}
-.about-art img { width: 100%; height: 100%; object-fit: cover; }
-.about-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,6,.55), transparent 40%, rgba(6,6,6,.6)); }
-.about-art .badge { position: absolute; z-index: 2; bottom: 18px; inset-inline-start: 18px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; background: rgba(10,10,10,.75); backdrop-filter: blur(8px); padding: 9px 14px; border-radius: var(--pill); border: 1px solid var(--line-2); }
-
-/* ---------- Process ---------- */
-.proc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
-.box { border-radius: 22px; border: 1px solid var(--line); background: var(--card); padding: 26px; display: grid; align-content: start; gap: 12px; }
-.box .n { font: 700 13px/1 var(--font-en); color: var(--red); }
-.box h3 { margin: 0; font-size: 19px; font-weight: 600; }
-.box p { margin: 0; color: #a3a3a1; font-size: 14.5px; font-weight: 300; }
-.box.hot { background: radial-gradient(circle at 20% 0%, rgba(255,69,69,.35), transparent 60%), linear-gradient(160deg, #1a1111, #0e0e0f); border-color: rgba(255,69,69,.3); }
-.box.hot .big { font: 700 clamp(64px, 8vw, 96px)/1 var(--font-en); letter-spacing: -.04em; direction: ltr; text-align: start; }
-html[dir="rtl"] .box.hot .big { text-align: right; }
-.box.hot .big sup { color: var(--red); font-size: .45em; vertical-align: top; }
-.split { display: grid; gap: 6px; margin-top: 6px; }
-.split div { display: flex; justify-content: space-between; font-size: 14px; color: #cfcfcf; border-top: 1px solid var(--line); padding-top: 8px; }
-.split b { font-family: var(--font-en); }
+/* ---------- Red floor (stats) ---------- */
+.floor { background: var(--red); color: var(--ink); position: relative; overflow: hidden; }
+.floor::before { content: "ODD"; position: absolute; inset-inline-end: -2vw; bottom: -6vw; font: 900 clamp(160px, 30vw, 460px)/.8 var(--font-d); color: transparent; -webkit-text-stroke: 2px rgba(10,10,10,.16); pointer-events: none; letter-spacing: -.05em; direction: ltr; }
+.floor .wrap { position: relative; padding-block: clamp(70px, 9vw, 130px); display: grid; gap: clamp(40px, 6vw, 72px); }
+.statement { margin: 0; font: 800 clamp(26px, 4.4vw, 62px)/1.3 var(--font-b); max-width: 22ch; text-wrap: balance; }
+html[lang="en"] .statement { font-family: var(--font-d); letter-spacing: -.035em; line-height: 1.12; }
+.statement .pill-word { display: inline-block; background: var(--ink); color: var(--paper); padding: 0 .35em; border-radius: var(--pill); }
+.statement .d-word { display: inline-block; border: .07em solid var(--ink); padding: 0 .5em 0 .3em; border-radius: 0 var(--pill) var(--pill) 0; }
+html[dir="rtl"] .statement .d-word { border-radius: var(--pill) 0 0 var(--pill); padding: 0 .3em 0 .5em; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.stat { padding: 22px 0 0; padding-inline-end: 16px; display: grid; gap: 6px; }
+.stat + .stat { border-inline-start: 2px solid var(--ink); padding-inline-start: 20px; }
+.stat b { font: 900 clamp(44px, 6.4vw, 96px)/1 var(--font-d); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.stat span { font-weight: 600; font-size: 15px; }
+.floor p.small { margin: 0; max-width: 60ch; font-size: 17px; font-weight: 500; }
 
 /* ---------- Services ---------- */
-.svc { margin-top: 44px; border-top: 1px solid var(--line); }
-.svc-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center; padding-block: 28px; border-bottom: 1px solid var(--line); transition: background .3s; }
-.svc-row:hover { background: linear-gradient(90deg, transparent, rgba(255,69,69,.06), transparent); }
-.svc-row .n { font: 700 14px/1 var(--font-en); color: var(--muted); }
-.svc-row:hover .n { color: var(--red); }
-.svc-row h3 { margin: 0; font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; }
-.svc-row p { margin: 0; color: #a3a3a1; font-weight: 300; }
+.svc { border-top: 1px solid var(--line); }
+.svc-row { position: relative; display: grid; grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: center; padding-block: clamp(22px, 3vw, 34px); border-bottom: 1px solid var(--line); }
+.svc-row .n { font: 600 13px/1 var(--font-d); color: var(--muted); }
+.svc-row h3 { margin: 0; font: 800 clamp(24px, 3.6vw, 52px)/1.15 var(--font-b); transition: color .3s, transform .4s var(--ease); }
+html[lang="en"] .svc-row h3 { font-family: var(--font-d); letter-spacing: -.035em; text-transform: uppercase; }
+.svc-row p { margin: 0; color: #a9a6a0; font-weight: 300; }
+.svc-row:hover h3 { color: var(--red); transform: translateX(10px); }
+html[dir="rtl"] .svc-row:hover h3 { transform: translateX(-10px); }
+.preview { position: fixed; z-index: 40; top: 0; left: 0; width: 300px; aspect-ratio: 4 / 3; border-radius: 0 var(--pill) var(--pill) 0; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.6); transition: opacity .3s, transform .4s var(--ease); }
+.preview.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: none), (pointer: coarse) { .preview { display: none; } }
 
 /* ---------- Contact ---------- */
-.contact-card {
-  position: relative; overflow: hidden; border-radius: 32px; border: 1px solid rgba(255,69,69,.25); text-align: center;
-  background: radial-gradient(ellipse at 50% 120%, rgba(255,69,69,.4), transparent 60%), var(--bg-2);
-  padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px); display: grid; justify-items: center; gap: 22px;
-}
-.contact-card::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000, transparent 70%);
-}
-.contact-card > * { position: relative; }
-.contact-card h2 { font-size: clamp(38px, 7vw, 84px); }
-.contact-card p { margin: 0; max-width: 54ch; color: #bdbdbb; font-weight: 300; }
-footer { border-top: 1px solid var(--line); margin-top: clamp(60px, 8vw, 100px); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-block: 26px; font-size: 13px; color: var(--muted); }
-footer img { height: 16px; width: auto; }
+.contact { padding-block: clamp(80px, 12vw, 170px) 0; overflow: hidden; }
+.big-cta { display: grid; gap: 30px; justify-items: start; }
+.big-cta h2 { margin: 0; font: 900 clamp(48px, 11vw, 170px)/.92 var(--font-d); letter-spacing: -.05em; text-transform: uppercase; direction: ltr; text-align: left; width: 100%; }
+html[dir="rtl"] .big-cta h2 { text-align: right; }
+.big-cta h2 .red { color: var(--red); }
+.big-cta h2 .pill { display: inline-block; width: 1.3em; height: .62em; border-radius: var(--pill); background: var(--red); vertical-align: .05em; margin-inline-end: .04em; }
+.big-cta p { margin: 0; font: 700 clamp(20px, 2.6vw, 32px)/1.4 var(--font-b); max-width: 30ch; }
+.big-cta .sub { font-size: 16px; font-weight: 300; color: #b9b6b0; max-width: 54ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+footer { margin-top: clamp(70px, 10vw, 130px); border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: var(--muted); }
+footer img { height: 18px; width: auto; }
 
-/* ---------- Reveal ---------- */
-.js .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.js .rv.in { opacity: 1; transform: none; }
+/* ---------- Lightbox ---------- */
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,8,.98); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lb[hidden] { display: none; }
+.lb-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px var(--gr) 14px var(--gl); }
+.lb-title { min-width: 0; display: flex; align-items: center; gap: 12px; }
+.lb-title .stand { font: 600 10.5px/1 var(--font-d); background: var(--red); color: #fff; padding: 8px 11px; border-radius: var(--pill); flex-shrink: 0; direction: ltr; }
+.lb-title h3 { margin: 0; font: 800 clamp(16px, 2.2vw, 26px)/1.1 var(--font-d); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+.lb-title small { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.lb-act { display: flex; gap: 8px; flex-shrink: 0; }
+.lb-stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 clamp(8px, 6vw, 90px); touch-action: pan-y; }
+.lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 14px; user-select: none; -webkit-user-drag: none; animation: lbIn .45s var(--ease); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.97); } }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: rgba(10,10,10,.6); }
+.lb-prev { left: max(12px, env(safe-area-inset-left, 0px)); }
+.lb-next { right: max(12px, env(safe-area-inset-right, 0px)); }
+html[dir="rtl"] .lb-prev, html[dir="rtl"] .lb-next { transform: translateY(-50%) scaleX(-1); }
+html[dir="rtl"] .lb-prev { left: auto; right: max(12px, env(safe-area-inset-right, 0px)); }
+html[dir="rtl"] .lb-next { right: auto; left: max(12px, env(safe-area-inset-left, 0px)); }
+.lb-bottom { display: flex; align-items: center; gap: 16px; padding: 14px var(--gr) 16px var(--gl); }
+.lb-count { font: 600 13px/1 var(--font-d); white-space: nowrap; direction: ltr; }
+.lb-count b { color: var(--red); }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs button { all: unset; cursor: pointer; flex: 0 0 auto; width: 76px; height: 50px; border-radius: 10px; overflow: hidden; opacity: .4; outline: 2px solid transparent; outline-offset: -2px; transition: opacity .2s; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button:hover { opacity: .8; }
+.thumbs button[aria-current="true"] { opacity: 1; outline-color: var(--red); }
+.lb-nextp { white-space: nowrap; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 980px) {
+@media (max-width: 1000px) {
   .nav-links { display: none; }
-  .proc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-art { aspect-ratio: 16 / 11; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .title .side { display: none; }
-}
-@media (max-width: 640px) {
-  .topbar .wrap > span:last-child { display: none; }
-  .tagline { letter-spacing: .12em; font-size: 12px; white-space: nowrap; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .card.big { grid-column: auto; grid-row: auto; }
-  .proc-grid { grid-template-columns: minmax(0, 1fr); }
+  .card.tall { grid-row: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+  .stat:nth-child(n+3) { border-top: 2px solid var(--ink); margin-top: 16px; }
   .svc-row { grid-template-columns: 44px minmax(0, 1fr); }
   .svc-row p { grid-column: 2; }
-  .nav-end .btn { display: none; }
-  .hub-node { width: 60px; height: 60px; border-radius: 14px; font-size: 11px; }
-  .hub-node small { display: none; }
-  .hub-core { width: 96px; height: 96px; }
-  .hub-core img { width: 64px; }
-  .viewer-act .be { display: none; }
+}
+@media (max-width: 640px) {
+  .nav .btn { display: none; }
+  .mark { gap: 6px; }
+  .m-d .cap, .m-pill span { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 240px; }
+  .card.wide { grid-column: auto; }
+  .feat, .feat:nth-child(even) { width: 84vw; }
+  .scroll-cue { display: none; }
+  .lb-act .be, .lb-nextp { display: none; }
+  .thumbs button { width: 60px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .rv { opacity: 1; transform: none; }
 }
 </style>
 </head>
-<body class="locked">
+<body>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-in">
-    <div class="tile"><img src="assets/odd-logo.png" alt=""></div>
-    <div class="loader-name">ODD STUDIO</div>
-    <div class="loader-bar"><i id="lbar"></i></div>
-    <div class="loader-row"><span>LOADING PORTFOLIO</span><b id="lnum">000</b></div>
-  </div>
-  <div class="loader-pct"><em id="lpct" style="font-style:normal">0</em><span>%</span></div>
-</div>
+<div class="cursor" id="cursor" aria-hidden="true"><i id="cursorI"></i></div>
+<div class="preview" id="preview" aria-hidden="true"><img id="previewImg" alt=""></div>
 
-<div class="topbar">
+<nav class="nav" id="nav" aria-label="Main">
   <div class="wrap">
-    <a href="#contact"><span class="dot"></span><span data-t="topAvail"></span></a>
-    <span data-t="topServices"></span>
-  </div>
-</div>
-
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="ODD Studio"><img src="assets/odd-logo.png" alt="ODD" width="1062" height="140"></a>
+    <a class="logo" href="#top" aria-label="ODD Studio"><img src="assets/odd-logo.png" alt="ODD" width="1062" height="140"></a>
     <div class="nav-links">
+      <a href="#featured" data-t="navFeat"></a>
       <a href="#work" data-t="navWork"></a>
-      <a href="#about" data-t="navAbout"></a>
-      <a href="#process" data-t="navProcess"></a>
-      <a href="#services" data-t="navServices"></a>
-      <a href="#contact" data-t="navContact"></a>
+      <a href="#studio" data-t="navStudio"></a>
+      <a href="#services" data-t="navSvc"></a>
     </div>
     <div class="nav-end">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" class="ar" data-lang="ar" aria-pressed="true">ع</button>
-      </div>
+      <button class="lang" id="lang" type="button"></button>
       <a class="btn red sm" href="#contact" data-t="navCta"></a>
     </div>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="beam" aria-hidden="true"></div>
+<header class="hero intro" id="top">
   <div class="wrap">
-    <span class="chip rv"><b id="chipNum">46+</b><span data-t="heroChip"></span></span>
-    <h1 class="title rv" aria-label="ODD Studio">
-      <span class="row"><span class="pill-o" aria-hidden="true"></span><span class="metal">DD</span><span class="sup">©26</span></span>
-      <span class="row row2"><span class="side">EXHIBITION<br>&amp; EVENTS</span><span class="metal">STUDIO</span></span>
+    <div class="hero-meta">
+      <p data-t="heroIntro"></p>
+      <span class="loc tag"><span class="live"></span><span data-t="heroLoc"></span></span>
+    </div>
+
+    <div class="mark" role="img" aria-label="ODD">
+      <div class="m-pill"><span>EXHIBITION<br>&amp; EVENTS</span></div>
+      <div class="m-d" id="d1"><span class="cap" id="d1cap"></span></div>
+      <div class="m-d" id="d2"><span class="cap" id="d2cap"></span></div>
+    </div>
+
+    <h1 class="headline">
+      <span class="en-line">Odd thinking <span class="dots">. . .</span><br><span class="out">on point</span> things</span>
+      <span class="ar-line" data-h="heroAr"></span>
     </h1>
-    <div class="hero-rule"></div>
-    <div class="tagline rv">ODD THINKING <i>. . .</i> ON POINT THINGS</div>
-    <p class="lead rv" data-t="heroLead"></p>
-    <div class="cta-row rv">
-      <a class="btn red" href="#work" data-t="heroWork"></a>
-      <a class="btn" id="heroContact" href="https://www.behance.net/ODD_STUDIO_" target="_blank" rel="noopener"></a>
+
+    <div class="hero-cta">
+      <a class="btn red" href="#work"><span data-t="heroWork"></span><span class="arr">→</span></a>
+      <a class="btn" href="#contact" data-t="heroTalk"></a>
+      <span class="scroll-cue"><i></i><span data-t="scroll"></span></span>
     </div>
   </div>
-
-  <div class="hub rv" aria-hidden="true">
-    <div class="wrap">
-      <div class="hub-frame">
-        <svg viewBox="0 0 1000 380" preserveAspectRatio="none">
-          <defs><linearGradient id="hubGrad"><stop offset="0" stop-color="#ff4545" stop-opacity=".1"/><stop offset=".5" stop-color="#ff4545"/><stop offset="1" stop-color="#ff4545" stop-opacity=".1"/></linearGradient></defs>
-          <path d="M0 95 H1000 M0 285 H1000 M250 0 V380 M750 0 V380"/>
-          <path class="hot" d="M500 190 H330 Q300 190 300 160 V120 Q300 95 270 95 H140"/>
-          <path class="hot" d="M500 190 H330 Q300 190 300 220 V260 Q300 285 270 285 H140"/>
-          <path class="hot" d="M500 190 H670 Q700 190 700 160 V120 Q700 95 730 95 H860"/>
-          <path class="hot" d="M500 190 H670 Q700 190 700 220 V260 Q700 285 730 285 H860"/>
-        </svg>
-        <div class="hub-node" style="left:14%;top:25%">BOOTH<small data-t="hubBooth"></small></div>
-        <div class="hub-node" style="left:14%;top:75%">EVENT<small data-t="hubEvent"></small></div>
-        <div class="hub-node" style="left:86%;top:25%">AUTO<small data-t="hubAuto"></small></div>
-        <div class="hub-node" style="left:86%;top:75%">3D<small data-t="hub3d"></small></div>
-        <div class="hub-node hub-core" style="left:50%;top:50%"><img src="assets/odd-logo.png" alt=""></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 </header>
 
+<div class="tapes" aria-hidden="true">
+  <div class="tape a"><div class="tape-track" id="tapeA"></div><div class="tape-track" id="tapeA2"></div></div>
+  <div class="tape b"><div class="tape-track" id="tapeB"></div><div class="tape-track" id="tapeB2"></div></div>
+</div>
+
 <main>
+  <section class="sec" id="featured" style="padding-bottom:0">
+    <div class="wrap sec-head">
+      <div>
+        <span class="tag num-tag" data-t="featTag"></span>
+        <h2 data-h="featTitle"></h2>
+      </div>
+      <div class="strip-nav">
+        <button class="round" type="button" id="stripPrev" aria-label="Previous">←</button>
+        <button class="round" type="button" id="stripNext" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="work-head">
-        <div class="rv">
-          <span class="eyebrow" data-t="workEyebrow"></span>
-          <h2 data-t="workTitle"></h2>
-          <p class="sec-lead" data-t="workLead"></p>
+      <div class="sec-head">
+        <div>
+          <span class="tag num-tag" data-t="workTag"></span>
+          <h2 data-h="workTitle"></h2>
+          <p data-t="workLead"></p>
         </div>
-        <div class="filters rv" id="filters" role="group"></div>
+        <div class="filters" id="filters" role="group"></div>
       </div>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <section class="sec" id="about" style="padding-top:0">
-    <div class="wrap about-grid">
-      <div class="about-copy rv">
-        <span class="eyebrow" data-t="aboutEyebrow"></span>
-        <h2 data-t="aboutTitle"></h2>
-        <p class="big" data-t="aboutBig"></p>
-        <p data-t="aboutP1"></p>
-        <p data-t="aboutP2"></p>
-        <div class="tags"><span>Booth Design</span><span>Event Design</span><span>Car Displays</span><span>3D Visualization</span><span>Walkthrough Animation</span><span>Art Direction</span></div>
-      </div>
-      <div class="about-art rv">
-        <img id="aboutImg" alt="" loading="lazy">
-        <span class="badge"><span class="dot"></span><span data-t="aboutBadge"></span></span>
-      </div>
+  <section class="floor" id="studio">
+    <div class="wrap">
+      <span class="tag" style="color:var(--ink)" data-t="studioTag"></span>
+      <p class="statement" data-h="statement"></p>
+      <div class="stats" id="stats"></div>
+      <p class="small" data-t="studioP"></p>
     </div>
   </section>
 
-  <section class="sec" id="process" style="padding-top:0">
+  <section class="sec" id="services">
     <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow" data-t="procEyebrow"></span>
-        <h2 data-t="procTitle"></h2>
-        <p class="sec-lead" data-t="procLead"></p>
-      </div>
-      <div class="proc-grid">
-        <div class="box hot rv">
-          <div class="big" id="procBig">46<sup>+</sup></div>
-          <h3 data-t="procBigLabel"></h3>
-          <div class="split" id="split"></div>
+      <div class="sec-head">
+        <div>
+          <span class="tag num-tag" data-t="svcTag"></span>
+          <h2 data-h="svcTitle"></h2>
         </div>
-        <div class="box rv"><span class="n">01</span><h3 data-t="p1t"></h3><p data-t="p1d"></p></div>
-        <div class="box rv"><span class="n">02</span><h3 data-t="p2t"></h3><p data-t="p2d"></p></div>
-        <div class="box rv"><span class="n">03</span><h3 data-t="p3t"></h3><p data-t="p3d"></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="services" style="padding-top:0">
-    <div class="wrap">
-      <div class="rv">
-        <span class="eyebrow" data-t="svcEyebrow"></span>
-        <h2 data-t="svcTitle"></h2>
-        <p class="sec-lead" data-t="svcLead"></p>
       </div>
       <div class="svc" id="svc"></div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-card rv">
-        <span class="eyebrow" data-t="ctEyebrow"></span>
-        <h2 data-t="ctTitle"></h2>
-        <p data-t="ctLead"></p>
-        <div class="cta-row" id="ctRow"></div>
-      </div>
+  <section class="contact" id="contact">
+    <div class="wrap big-cta">
+      <span class="tag num-tag" data-t="ctTag"></span>
+      <h2>Let's be<br><span class="pill"></span><span class="red">dd</span> together</h2>
+      <p data-t="ctLine"></p>
+      <p class="sub" data-t="ctSub"></p>
+      <div class="cta-row" id="ctRow"></div>
     </div>
+    <footer>
+      <div class="wrap">
+        <img src="assets/odd-logo.png" alt="ODD" width="1062" height="140">
+        <span class="lat" style="font-size:11px;letter-spacing:.14em">ODD THINKING <span style="color:var(--red)">. . .</span> ON POINT THINGS</span>
+        <span>© 2026 ODD Studio · <span data-t="egypt"></span></span>
+      </div>
+    </footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <img src="assets/odd-logo.png" alt="ODD" width="1062" height="140">
-    <span class="en" style="direction:ltr">ODD THINKING <span style="color:var(--red)">. . .</span> ON POINT THINGS</span>
-    <span>© 2026 ODD Studio</span>
-  </div>
-</footer>
-
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
-  <div class="viewer-bar">
-    <div class="wrap">
-      <div class="viewer-t"><span class="num" id="vNum"></span><h3 id="vTitle"></h3><small id="vKind"></small></div>
-      <div class="viewer-act">
-        <a class="btn sm be" id="vBe" target="_blank" rel="noopener">Behance ↗</a>
-        <button class="btn red sm" type="button" id="vClose"></button>
-      </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top">
+    <div class="lb-title"><span class="stand" id="lbStand"></span><h3 id="lbTitle"></h3><small id="lbKind"></small></div>
+    <div class="lb-act">
+      <a class="btn sm be" id="lbBe" target="_blank" rel="noopener">Behance ↗</a>
+      <button class="btn red sm" type="button" id="lbClose"></button>
     </div>
   </div>
-  <div class="viewer-body"><div class="wrap" id="vMedia"></div></div>
+  <div class="lb-stage" id="lbStage">
+    <button class="round lb-prev" type="button" id="lbPrev" aria-label="Previous image">←</button>
+    <img id="lbImg" alt="">
+    <button class="round lb-next" type="button" id="lbNext" aria-label="Next image">→</button>
+  </div>
+  <div class="lb-bottom">
+    <span class="lb-count" id="lbCount"></span>
+    <div class="thumbs" id="lbThumbs"></div>
+    <button class="btn sm lb-nextp" type="button" id="lbNextP"></button>
+  </div>
 </div>
 
 <script>
-/* ======== Edit these ======== */
+/* ======== Edit contact details here ======== */
 const CONTACT = {
-  whatsapp: "",                                   // e.g. "201000000000" (country code, no +). Empty = hidden.
-  email: "",                                      // e.g. "hello@oddstudio.com". Empty = hidden.
-  instagram: "",                                  // full URL. Empty = hidden.
+  whatsapp: "",   // e.g. "201000000000" (country code, no +). Empty = hidden.
+  email: "",      // e.g. "hello@oddstudio.com". Empty = hidden.
+  instagram: "",  // full URL. Empty = hidden.
   behance: "https://www.behance.net/ODD_STUDIO_",
 };
-/* ============================ */
+/* =========================================== */
 
 const PROJECTS = [{"slug":"halan-booth","title":"Halan Booth","behance":"https://www.behance.net/gallery/258207321/Halan-Booth","media":[{"type":"image","src":"halan-booth/01.webp","w":1400,"h":786},{"type":"image","src":"halan-booth/04.webp","w":1400,"h":787},{"type":"image","src":"halan-booth/06.webp","w":1400,"h":787},{"type":"image","src":"halan-booth/07.webp","w":1400,"h":786},{"type":"image","src":"halan-booth/08.webp","w":1400,"h":786},{"type":"image","src":"halan-booth/09.webp","w":1400,"h":788}]},{"slug":"cib-booth","title":"CIB Booth","behance":"https://www.behance.net/gallery/257926295/CIB-Booth","media":[{"type":"image","src":"cib-booth/01.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/04.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/06.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/07.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/08.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/09.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/10.webp","w":1400,"h":788},{"type":"image","src":"cib-booth/11.webp","w":1400,"h":788}]},{"slug":"cairo-haus-event","title":"Cairo Haus Event","behance":"https://www.behance.net/gallery/257890657/Cairo-Haus-Event","media":[{"type":"image","src":"cairo-haus-event/01.webp","w":1400,"h":788},{"type":"image","src":"cairo-haus-event/04.webp","w":1400,"h":788},{"type":"image","src":"cairo-haus-event/06.webp","w":1400,"h":788},{"type":"image","src":"cairo-haus-event/07.webp","w":1400,"h":788},{"type":"image","src":"cairo-haus-event/08.webp","w":1400,"h":788},{"type":"image","src":"cairo-haus-event/09.webp","w":1400,"h":788}]},{"slug":"fehe-x-xhbt-pop-up-event","title":"Fehe X Xhbt Pop-Up Event","behance":"https://www.behance.net/gallery/257887529/Fehe-X-Xhbt-Pop-Up-Event","media":[{"type":"image","src":"fehe-x-xhbt-pop-up-event/01.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/04.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/06.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/07.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/08.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/09.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/10.webp","w":1400,"h":788},{"type":"image","src":"fehe-x-xhbt-pop-up-event/11.webp","w":1400,"h":788}]},{"slug":"elegance-bus-reveal-event","title":"Elegance Bus Reveal Event","behance":"https://www.behance.net/gallery/257573435/Elegance-Bus-Reveal-Event","media":[{"type":"image","src":"elegance-bus-reveal-event/01.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/04.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/06.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/07.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/08.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/09.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/10.webp","w":1400,"h":788},{"type":"image","src":"elegance-bus-reveal-event/11.webp","w":1400,"h":876},{"type":"image","src":"elegance-bus-reveal-event/12.webp","w":1400,"h":787}]},{"slug":"dina-g","title":"Dina G","behance":"https://www.behance.net/gallery/257350581/Dina-G","media":[{"type":"image","src":"dina-g/01.webp","w":1400,"h":781},{"type":"image","src":"dina-g/04.webp","w":1400,"h":781},{"type":"image","src":"dina-g/06.webp","w":1400,"h":781},{"type":"image","src":"dina-g/07.webp","w":1400,"h":781},{"type":"image","src":"dina-g/08.webp","w":1400,"h":781},{"type":"image","src":"dina-g/09.webp","w":1400,"h":781}]},{"slug":"manara-booth","title":"Manara Booth","behance":"https://www.behance.net/gallery/257301611/Manara-Booth","media":[{"type":"image","src":"manara-booth/01.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/04.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/06.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/07.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/08.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/09.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/10.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/11.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/12.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/13.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/14.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/15.webp","w":1400,"h":788},{"type":"image","src":"manara-booth/16.webp","w":1400,"h":788}]},{"slug":"al-moosa-health-booth","title":"Al Moosa Health Booth","behance":"https://www.behance.net/gallery/254055275/Al-Moosa-Health-Booth","media":[{"type":"image","src":"al-moosa-health-booth/01.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-health-booth/03.webp","w":1400,"h":933},{"type":"image","src":"al-moosa-health-booth/05.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-health-booth/07.webp","w":1400,"h":933},{"type":"image","src":"al-moosa-health-booth/08.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-health-booth/09.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-health-booth/10.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-health-booth/11.webp","w":1400,"h":788}]},{"slug":"link-co-car-display","title":"Link&co Car display","behance":"https://www.behance.net/gallery/254019017/Link-co-Car-display","media":[{"type":"image","src":"link-co-car-display/01.webp","w":1400,"h":788},{"type":"image","src":"link-co-car-display/03.webp","w":1400,"h":933},{"type":"image","src":"link-co-car-display/05.webp","w":1400,"h":788},{"type":"image","src":"link-co-car-display/07.webp","w":1400,"h":933},{"type":"image","src":"link-co-car-display/08.webp","w":1400,"h":788},{"type":"image","src":"link-co-car-display/09.webp","w":1400,"h":788},{"type":"image","src":"link-co-car-display/10.webp","w":1400,"h":788},{"type":"image","src":"link-co-car-display/11.webp","w":1400,"h":788}]},{"slug":"mg-car-display","title":"MG Car display","behance":"https://www.behance.net/gallery/254018421/MG-Car-display","media":[{"type":"image","src":"mg-car-display/01.webp","w":1400,"h":788},{"type":"image","src":"mg-car-display/03.webp","w":1400,"h":933},{"type":"image","src":"mg-car-display/05.webp","w":1400,"h":788},{"type":"image","src":"mg-car-display/07.webp","w":1400,"h":933},{"type":"image","src":"mg-car-display/08.webp","w":1400,"h":788},{"type":"image","src":"mg-car-display/09.webp","w":1400,"h":788},{"type":"image","src":"mg-car-display/10.webp","w":1400,"h":788}]},{"slug":"pepsi-booth","title":"Pepsi Booth","behance":"https://www.behance.net/gallery/253768119/Pepsi-Booth","media":[{"type":"image","src":"pepsi-booth/01.webp","w":1400,"h":788},{"type":"image","src":"pepsi-booth/03.webp","w":1400,"h":933},{"type":"image","src":"pepsi-booth/05.webp","w":1400,"h":788},{"type":"image","src":"pepsi-booth/07.webp","w":1400,"h":933},{"type":"image","src":"pepsi-booth/08.webp","w":1400,"h":787},{"type":"image","src":"pepsi-booth/09.webp","w":1400,"h":787},{"type":"image","src":"pepsi-booth/10.webp","w":1400,"h":788},{"type":"image","src":"pepsi-booth/11.webp","w":1400,"h":787}]},{"slug":"range-rover-car-display","title":"Range Rover Car display","behance":"https://www.behance.net/gallery/253706017/Range-Rover-Car-display","media":[{"type":"image","src":"range-rover-car-display/01.webp","w":1400,"h":788},{"type":"image","src":"range-rover-car-display/04.webp","w":1400,"h":933},{"type":"image","src":"range-rover-car-display/05.webp","w":1400,"h":788},{"type":"image","src":"range-rover-car-display/06.webp","w":1400,"h":933},{"type":"image","src":"range-rover-car-display/08.webp","w":1400,"h":788},{"type":"image","src":"range-rover-car-display/09.webp","w":1400,"h":788}]},{"slug":"v7-booth","title":"V7 Booth","behance":"https://www.behance.net/gallery/253705565/V7-Booth","media":[{"type":"image","src":"v7-booth/01.webp","w":1400,"h":788},{"type":"image","src":"v7-booth/04.webp","w":1400,"h":933},{"type":"image","src":"v7-booth/05.webp","w":1400,"h":788},{"type":"image","src":"v7-booth/06.webp","w":1400,"h":933},{"type":"image","src":"v7-booth/08.webp","w":1400,"h":788},{"type":"image","src":"v7-booth/09.webp","w":1400,"h":788},{"type":"image","src":"v7-booth/10.webp","w":1400,"h":788},{"type":"image","src":"v7-booth/11.webp","w":1400,"h":788}]},{"slug":"soueast-car-display","title":"Soueast Car Display","behance":"https://www.behance.net/gallery/253524989/Soueast-Car-Display","media":[{"type":"image","src":"soueast-car-display/01.webp","w":1400,"h":788},{"type":"image","src":"soueast-car-display/04.webp","w":1400,"h":933},{"type":"image","src":"soueast-car-display/05.webp","w":1400,"h":933},{"type":"image","src":"soueast-car-display/07.webp","w":1400,"h":788},{"type":"image","src":"soueast-car-display/08.webp","w":1400,"h":788},{"type":"image","src":"soueast-car-display/09.webp","w":1400,"h":788}]},{"slug":"akam-beach","title":"Akam Beach","behance":"https://www.behance.net/gallery/253417097/Akam-Beach","media":[{"type":"image","src":"akam-beach/01.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/04.webp","w":1400,"h":933},{"type":"image","src":"akam-beach/05.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/06.webp","w":1400,"h":933},{"type":"image","src":"akam-beach/08.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/09.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/10.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/11.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/12.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/13.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/14.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/15.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/16.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/17.webp","w":1400,"h":788},{"type":"image","src":"akam-beach/18.webp","w":1400,"h":788}]},{"slug":"toshiba-event","title":"Toshiba Event","behance":"https://www.behance.net/gallery/253413031/Toshiba-Event","media":[{"type":"image","src":"toshiba-event/01.webp","w":1400,"h":788},{"type":"image","src":"toshiba-event/04.webp","w":1400,"h":933},{"type":"image","src":"toshiba-event/05.webp","w":1400,"h":788},{"type":"image","src":"toshiba-event/06.webp","w":1400,"h":933},{"type":"image","src":"toshiba-event/08.webp","w":1400,"h":788},{"type":"image","src":"toshiba-event/09.webp","w":1400,"h":788},{"type":"image","src":"toshiba-event/10.webp","w":1400,"h":788},{"type":"image","src":"toshiba-event/11.webp","w":1400,"h":788}]},{"slug":"misr-insurance-event","title":"Misr Insurance Event","behance":"https://www.behance.net/gallery/253409707/Misr-Insurance-Event","media":[{"type":"image","src":"misr-insurance-event/01.webp","w":1400,"h":745},{"type":"image","src":"misr-insurance-event/04.webp","w":1400,"h":933},{"type":"image","src":"misr-insurance-event/05.webp","w":1400,"h":779},{"type":"image","src":"misr-insurance-event/06.webp","w":1400,"h":933},{"type":"image","src":"misr-insurance-event/08.webp","w":1400,"h":726},{"type":"image","src":"misr-insurance-event/09.webp","w":1400,"h":722},{"type":"image","src":"misr-insurance-event/10.webp","w":1400,"h":731},{"type":"image","src":"misr-insurance-event/11.webp","w":1400,"h":722},{"type":"image","src":"misr-insurance-event/12.webp","w":1400,"h":727},{"type":"image","src":"misr-insurance-event/13.webp","w":1400,"h":721},{"type":"image","src":"misr-insurance-event/14.webp","w":1400,"h":765}]},{"slug":"akam-event","title":"Akam Event","behance":"https://www.behance.net/gallery/253121955/Akam-Event","media":[{"type":"image","src":"akam-event/01.webp","w":1400,"h":933},{"type":"image","src":"akam-event/04.webp","w":1400,"h":933},{"type":"image","src":"akam-event/05.webp","w":1400,"h":933},{"type":"image","src":"akam-event/06.webp","w":1400,"h":933},{"type":"image","src":"akam-event/08.webp","w":1400,"h":933},{"type":"image","src":"akam-event/09.webp","w":1400,"h":933},{"type":"image","src":"akam-event/10.webp","w":1400,"h":933},{"type":"image","src":"akam-event/11.webp","w":1400,"h":933},{"type":"image","src":"akam-event/12.webp","w":1400,"h":933},{"type":"image","src":"akam-event/13.webp","w":1400,"h":933}]},{"slug":"iotech-booth","title":"Iotech Booth","behance":"https://www.behance.net/gallery/253016801/Iotech-Booth","media":[{"type":"image","src":"iotech-booth/01.webp","w":1400,"h":788},{"type":"image","src":"iotech-booth/04.webp","w":1400,"h":933},{"type":"image","src":"iotech-booth/05.webp","w":1400,"h":788},{"type":"image","src":"iotech-booth/06.webp","w":1400,"h":933},{"type":"image","src":"iotech-booth/08.webp","w":1400,"h":788},{"type":"image","src":"iotech-booth/09.webp","w":1400,"h":788},{"type":"image","src":"iotech-booth/10.webp","w":1400,"h":788},{"type":"image","src":"iotech-booth/11.webp","w":1400,"h":788}]},{"slug":"villa-karl-beach","title":"Villa karl Beach","behance":"https://www.behance.net/gallery/252997423/Villa-karl-Beach","media":[{"type":"image","src":"villa-karl-beach/01.webp","w":1400,"h":904},{"type":"image","src":"villa-karl-beach/04.webp","w":1400,"h":933},{"type":"image","src":"villa-karl-beach/05.webp","w":1400,"h":1019},{"type":"image","src":"villa-karl-beach/06.webp","w":1400,"h":933},{"type":"image","src":"villa-karl-beach/08.webp","w":1400,"h":885},{"type":"image","src":"villa-karl-beach/09.webp","w":1400,"h":1071},{"type":"image","src":"villa-karl-beach/10.webp","w":1400,"h":933},{"type":"image","src":"villa-karl-beach/11.webp","w":1400,"h":890}]},{"slug":"bianki-event","title":"Bianki Event","behance":"https://www.behance.net/gallery/252965407/Bianki-Event","media":[{"type":"image","src":"bianki-event/01.webp","w":1400,"h":934},{"type":"image","src":"bianki-event/04.webp","w":1400,"h":933},{"type":"image","src":"bianki-event/05.webp","w":1400,"h":955},{"type":"image","src":"bianki-event/06.webp","w":1400,"h":933},{"type":"image","src":"bianki-event/08.webp","w":1400,"h":889},{"type":"image","src":"bianki-event/09.webp","w":1400,"h":892},{"type":"image","src":"bianki-event/10.webp","w":1400,"h":885},{"type":"image","src":"bianki-event/11.webp","w":1400,"h":917}]},{"slug":"massimo-beach","title":"Massimo Beach","behance":"https://www.behance.net/gallery/252627921/Massimo-Beach","media":[{"type":"image","src":"massimo-beach/01.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/03.webp","w":1400,"h":933},{"type":"image","src":"massimo-beach/05.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/07.webp","w":1400,"h":933},{"type":"image","src":"massimo-beach/08.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/09.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/10.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/11.webp","w":1400,"h":721},{"type":"image","src":"massimo-beach/12.webp","w":1400,"h":721}]},{"slug":"hyundai-booth","title":"Hyundai Booth","behance":"https://www.behance.net/gallery/252217343/Hyundai-Booth","media":[{"type":"image","src":"hyundai-booth/01.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/03.webp","w":1400,"h":933},{"type":"image","src":"hyundai-booth/05.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/07.webp","w":1400,"h":933},{"type":"image","src":"hyundai-booth/08.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/09.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/10.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/11.webp","w":1400,"h":788},{"type":"image","src":"hyundai-booth/12.webp","w":1400,"h":788}]},{"slug":"villa-kiks-beach","title":"Villa kiks Beach","behance":"https://www.behance.net/gallery/252029727/Villa-kiks-Beach","media":[{"type":"image","src":"villa-kiks-beach/01.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/04.webp","w":1400,"h":933},{"type":"image","src":"villa-kiks-beach/05.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/06.webp","w":1400,"h":933},{"type":"image","src":"villa-kiks-beach/08.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/09.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/10.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/11.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/12.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/13.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/14.webp","w":1400,"h":788},{"type":"image","src":"villa-kiks-beach/15.webp","w":1400,"h":788}]},{"slug":"al-aliaa-event","title":"Al Aliaa Event","behance":"https://www.behance.net/gallery/251529995/Al-Aliaa-Event","media":[{"type":"image","src":"al-aliaa-event/01.webp","w":1400,"h":788},{"type":"image","src":"al-aliaa-event/03.webp","w":1400,"h":933},{"type":"image","src":"al-aliaa-event/06.webp","w":1400,"h":933},{"type":"image","src":"al-aliaa-event/07.webp","w":1400,"h":788},{"type":"image","src":"al-aliaa-event/08.webp","w":1400,"h":788},{"type":"image","src":"al-aliaa-event/09.webp","w":1400,"h":788},{"type":"image","src":"al-aliaa-event/10.webp","w":1400,"h":788},{"type":"image","src":"al-aliaa-event/11.webp","w":1400,"h":788}]},{"slug":"samsung-booth","title":"Samsung Booth","behance":"https://www.behance.net/gallery/250871563/Samsung-Booth","media":[{"type":"image","src":"samsung-booth/01.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/04.webp","w":1400,"h":933},{"type":"image","src":"samsung-booth/05.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/06.webp","w":1400,"h":933},{"type":"image","src":"samsung-booth/08.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/09.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/10.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/11.webp","w":1400,"h":788},{"type":"image","src":"samsung-booth/12.webp","w":1400,"h":788}]},{"slug":"schneider-booth","title":"Schneider Booth","behance":"https://www.behance.net/gallery/250869241/Schneider-Booth","media":[{"type":"image","src":"schneider-booth/01.webp","w":1400,"h":788},{"type":"image","src":"schneider-booth/04.webp","w":1400,"h":933},{"type":"image","src":"schneider-booth/05.webp","w":1400,"h":933},{"type":"image","src":"schneider-booth/07.webp","w":1400,"h":788},{"type":"image","src":"schneider-booth/08.webp","w":1400,"h":788},{"type":"image","src":"schneider-booth/09.webp","w":1400,"h":788},{"type":"image","src":"schneider-booth/10.webp","w":1400,"h":788}]},{"slug":"kinza-booth","title":"Kinza Booth","behance":"https://www.behance.net/gallery/250802983/Kinza-Booth","media":[{"type":"image","src":"kinza-booth/01.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/03.webp","w":1400,"h":933},{"type":"image","src":"kinza-booth/05.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/07.webp","w":1400,"h":933},{"type":"image","src":"kinza-booth/08.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/09.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/10.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/11.webp","w":1400,"h":788},{"type":"image","src":"kinza-booth/12.webp","w":1400,"h":788}]},{"slug":"paragon-event","title":"Paragon Event","behance":"https://www.behance.net/gallery/250738411/Paragon-Event","media":[{"type":"image","src":"paragon-event/01.webp","w":1400,"h":788},{"type":"image","src":"paragon-event/04.webp","w":1400,"h":933},{"type":"image","src":"paragon-event/05.webp","w":1400,"h":788},{"type":"image","src":"paragon-event/06.webp","w":1400,"h":933},{"type":"image","src":"paragon-event/08.webp","w":1400,"h":788},{"type":"image","src":"paragon-event/09.webp","w":1400,"h":788},{"type":"image","src":"paragon-event/10.webp","w":1400,"h":788},{"type":"image","src":"paragon-event/11.webp","w":1400,"h":788}]},{"slug":"noon-event","title":"Noon Event","behance":"https://www.behance.net/gallery/250540277/Noon-Event","media":[{"type":"image","src":"noon-event/01.webp","w":1400,"h":933},{"type":"image","src":"noon-event/04.webp","w":1400,"h":933},{"type":"image","src":"noon-event/05.webp","w":1400,"h":933},{"type":"image","src":"noon-event/06.webp","w":1400,"h":933},{"type":"image","src":"noon-event/08.webp","w":1400,"h":933},{"type":"image","src":"noon-event/09.webp","w":1400,"h":933},{"type":"image","src":"noon-event/10.webp","w":1400,"h":933},{"type":"image","src":"noon-event/11.webp","w":1400,"h":933}]},{"slug":"etisalat-booth","title":"Etisalat Booth","behance":"https://www.behance.net/gallery/250353555/Etisalat-Booth","media":[{"type":"image","src":"etisalat-booth/01.webp","w":1400,"h":788},{"type":"image","src":"etisalat-booth/03.webp","w":1400,"h":933},{"type":"image","src":"etisalat-booth/05.webp","w":1400,"h":788},{"type":"image","src":"etisalat-booth/07.webp","w":1400,"h":933},{"type":"image","src":"etisalat-booth/08.webp","w":1400,"h":788},{"type":"image","src":"etisalat-booth/09.webp","w":1400,"h":788},{"type":"image","src":"etisalat-booth/10.webp","w":1400,"h":788}]},{"slug":"mitsubishi-booth","title":"Mitsubishi Booth","behance":"https://www.behance.net/gallery/249927953/Mitsubishi-booth","media":[{"type":"image","src":"mitsubishi-booth/01.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/03.webp","w":1400,"h":933},{"type":"image","src":"mitsubishi-booth/05.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/07.webp","w":1400,"h":933},{"type":"image","src":"mitsubishi-booth/08.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/09.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/10.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/11.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/12.webp","w":1400,"h":788},{"type":"image","src":"mitsubishi-booth/13.webp","w":1400,"h":788}]},{"slug":"reportage-event","title":"Reportage Event","behance":"https://www.behance.net/gallery/249792153/Reportage-Event","media":[{"type":"image","src":"reportage-event/01.webp","w":1400,"h":788},{"type":"image","src":"reportage-event/03.webp","w":1400,"h":933},{"type":"image","src":"reportage-event/05.webp","w":1400,"h":788},{"type":"image","src":"reportage-event/06.webp","w":1400,"h":787},{"type":"image","src":"reportage-event/07.webp","w":1400,"h":788},{"type":"image","src":"reportage-event/08.webp","w":1400,"h":788}]},{"slug":"al-moosa-booth","title":"Al Moosa Booth","behance":"https://www.behance.net/gallery/249771127/Al-Moosa-Booth","media":[{"type":"image","src":"al-moosa-booth/01.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-booth/03.webp","w":1400,"h":933},{"type":"image","src":"al-moosa-booth/05.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-booth/06.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-booth/08.webp","w":1400,"h":933},{"type":"image","src":"al-moosa-booth/09.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-booth/10.webp","w":1400,"h":788},{"type":"image","src":"al-moosa-booth/11.webp","w":1400,"h":788}]},{"slug":"e-bank-ramadan-2026","title":"E Bank Ramadan 2026","behance":"https://www.behance.net/gallery/249521921/E-Bank-Ramadan-2026","media":[{"type":"image","src":"e-bank-ramadan-2026/01.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/03.webp","w":1400,"h":933},{"type":"image","src":"e-bank-ramadan-2026/05.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/06.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/07.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/08.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/09.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/11.webp","w":1400,"h":933},{"type":"image","src":"e-bank-ramadan-2026/12.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/13.webp","w":1400,"h":787},{"type":"image","src":"e-bank-ramadan-2026/14.webp","w":1400,"h":788},{"type":"image","src":"e-bank-ramadan-2026/15.webp","w":1400,"h":788}]},{"slug":"fiat-car-display","title":"FIAT Car Display","behance":"https://www.behance.net/gallery/249291471/FIAT-Car-Display","media":[{"type":"image","src":"fiat-car-display/01.webp","w":1400,"h":788},{"type":"image","src":"fiat-car-display/03.webp","w":1400,"h":933},{"type":"image","src":"fiat-car-display/05.webp","w":1400,"h":788},{"type":"image","src":"fiat-car-display/07.webp","w":1400,"h":933},{"type":"image","src":"fiat-car-display/08.webp","w":1400,"h":788},{"type":"image","src":"fiat-car-display/09.webp","w":1400,"h":788},{"type":"image","src":"fiat-car-display/10.webp","w":1400,"h":787}]},{"slug":"zamil-booth","title":"Zamil Booth","behance":"https://www.behance.net/gallery/248939365/Zamil-Booth","media":[{"type":"image","src":"zamil-booth/01.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/03.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/04.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/05.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/07.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/08.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/10.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/11.webp","w":1400,"h":933},{"type":"image","src":"zamil-booth/12.webp","w":1400,"h":933}]},{"slug":"gac-booth","title":"GAC Booth","behance":"https://www.behance.net/gallery/248727263/GAC-Booth","media":[{"type":"image","src":"gac-booth/01.webp","w":1400,"h":933},{"type":"image","src":"gac-booth/03.webp","w":1400,"h":933},{"type":"image","src":"gac-booth/05.webp","w":1400,"h":933},{"type":"image","src":"gac-booth/07.webp","w":1400,"h":933},{"type":"image","src":"gac-booth/08.webp","w":1400,"h":933},{"type":"image","src":"gac-booth/09.webp","w":1400,"h":933}]},{"slug":"sodic-2026","title":"Sodic 2026","behance":"https://www.behance.net/gallery/248724055/Sodic-2026","media":[{"type":"image","src":"sodic-2026/01.webp","w":1400,"h":934},{"type":"image","src":"sodic-2026/04.webp","w":1400,"h":933},{"type":"image","src":"sodic-2026/06.webp","w":1400,"h":933},{"type":"image","src":"sodic-2026/08.webp","w":1400,"h":934},{"type":"image","src":"sodic-2026/09.webp","w":1400,"h":933},{"type":"image","src":"sodic-2026/11.webp","w":1400,"h":934},{"type":"image","src":"sodic-2026/12.webp","w":1400,"h":933}]},{"slug":"do-event","title":"Do Event","behance":"https://www.behance.net/gallery/248681957/Do-Event","media":[{"type":"image","src":"do-event/01.webp","w":1400,"h":933},{"type":"image","src":"do-event/03.webp","w":1080,"h":1350},{"type":"image","src":"do-event/04.webp","w":1400,"h":933},{"type":"image","src":"do-event/05.webp","w":1400,"h":933},{"type":"image","src":"do-event/06.webp","w":1400,"h":933},{"type":"image","src":"do-event/07.webp","w":1400,"h":932},{"type":"image","src":"do-event/08.webp","w":1400,"h":933},{"type":"image","src":"do-event/09.webp","w":1080,"h":1350},{"type":"image","src":"do-event/10.webp","w":1400,"h":933}]},{"slug":"schneider-electric","title":"Schneider Electric","behance":"https://www.behance.net/gallery/248478659/Schneider-Electric","media":[{"type":"image","src":"schneider-electric/01.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/03.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/04.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/06.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/07.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/09.webp","w":1400,"h":933},{"type":"image","src":"schneider-electric/10.webp","w":1400,"h":932}]},{"slug":"layalina-ramadan-2026","title":"Layalina Ramadan 2026","behance":"https://www.behance.net/gallery/248409231/Layalina-Ramadan-2026","media":[{"type":"image","src":"layalina-ramadan-2026/01.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/03.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/04.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/06.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/07.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/08.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/09.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/11.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/12.webp","w":1400,"h":933},{"type":"image","src":"layalina-ramadan-2026/13.webp","w":1400,"h":933}]},{"slug":"petrojet-booth","title":"Petrojet Booth","behance":"https://www.behance.net/gallery/248328281/Petrojet-Booth","media":[{"type":"image","src":"petrojet-booth/01.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/03.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/05.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/06.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/07.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/08.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/10.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/11.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/12.webp","w":1400,"h":933},{"type":"image","src":"petrojet-booth/13.webp","w":1400,"h":933}]},{"slug":"banque-du-caire","title":"Banque Du Caire","behance":"https://www.behance.net/gallery/248134857/Banque-Du-Caire","media":[{"type":"image","src":"banque-du-caire/01.webp","w":1080,"h":556},{"type":"image","src":"banque-du-caire/03.webp","w":1400,"h":933},{"type":"image","src":"banque-du-caire/05.webp","w":1080,"h":556},{"type":"image","src":"banque-du-caire/06.webp","w":1080,"h":556},{"type":"image","src":"banque-du-caire/07.webp","w":1080,"h":556},{"type":"image","src":"banque-du-caire/09.webp","w":1080,"h":556}]},{"slug":"cupra-launching-event","title":"Cupra Launching Event","behance":"https://www.behance.net/gallery/248132007/Cupra-Launching-Event","media":[{"type":"image","src":"cupra-launching-event/01.webp","w":1400,"h":720},{"type":"image","src":"cupra-launching-event/03.webp","w":1400,"h":720},{"type":"image","src":"cupra-launching-event/04.webp","w":1400,"h":933},{"type":"image","src":"cupra-launching-event/06.webp","w":1400,"h":720},{"type":"image","src":"cupra-launching-event/07.webp","w":1400,"h":720},{"type":"image","src":"cupra-launching-event/08.webp","w":1400,"h":720},{"type":"image","src":"cupra-launching-event/09.webp","w":1400,"h":720}]},{"slug":"almoosa-health","title":"Almoosa Health","behance":"https://www.behance.net/gallery/248126253/Almoosa-Health","media":[{"type":"image","src":"almoosa-health/01.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/03.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/04.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/06.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/07.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/09.webp","w":1400,"h":933},{"type":"image","src":"almoosa-health/10.webp","w":1400,"h":933}]}];
-const BASE = "assets/work/";
+const WORK = "assets/work/", THUMB = "assets/thumbs/";
+const FEATURED = ["pepsi-booth", "akam-beach", "al-moosa-health-booth", "villa-kiks-beach", "massimo-beach", "elegance-bus-reveal-event", "manara-booth", "range-rover-car-display", "cib-booth", "link-co-car-display"];
 
 const T = {
   ar: {
-    topAvail: "متاحين لمشاريع جديدة — يلا نشتغل سوا ←",
-    topServices: "بوثات معارض · فعاليات · عرض سيارات · بيتش وفنيوز · ثري دي",
-    navWork: "أعمالنا", navAbout: "عن الاستوديو", navProcess: "إزاي بنشتغل", navServices: "خدماتنا", navContact: "تواصل", navCta: "تواصل معانا",
-    heroChip: "مشروع · ستوديو تصميم بوثات وفعاليات",
-    heroLead: "ستوديو تصميم في مصر بيحوّل البراندات لمساحات تتشاف من آخر القاعة: بوثات معارض، فعاليات وإطلاقات، وعرض سيارات.",
-    heroWork: "شوف أعمالنا", heroBehance: "كلمنا على بيهانس", heroWhats: "كلمنا واتساب",
-    hubBooth: "بوثات", hubEvent: "فعاليات", hubAuto: "سيارات", hub3d: "ريندر",
-    marquee: ["بوثات المعارض", "الفعاليات والإطلاقات", "عرض السيارات", "البيتش والفنيوز", "ريندرز ثري دي", "ووك ثرو أنيميشن"],
-    workEyebrow: "أعمالنا", workTitle: "مشاريع اتصممت في ODD",
-    workLead: "بوثات وفعاليات لبراندات زي Pepsi وSamsung وHyundai وCIB. اضغط على أي مشروع تشوف كل صوره.",
-    all: "الكل",
-    kinds: { booth: "بوثات", event: "فعاليات", car: "عرض سيارات", beach: "بيتش وفنيوز", brand: "مساحات براند" },
+    navFeat: "مختارات", navWork: "المشاريع", navStudio: "الاستوديو", navSvc: "الخدمات", navCta: "يلا نشتغل", lang: "EN",
+    heroIntro: "ستوديو تصميم بيحوّل البراندات لبوثات وفعاليات تتشاف من آخر القاعة.",
+    heroLoc: "مصر · متاحين لمشاريع جديدة",
+    heroAr: "تفكير <b>غريب</b>… وتنفيذ في الصميم.",
+    heroWork: "شوف المشاريع", heroTalk: "كلّمنا", scroll: "انزل",
+    tapeB: ["بوثات معارض", "فعاليات وإطلاقات", "عرض سيارات", "بيتش وفنيوز", "ريندرز ثري دي"],
+    featTag: "مختارات", featTitle: "شغل <span class='r'>بيوقّف</span> الناس",
+    workTag: "كل المشاريع", workTitle: "أرض المعرض", workLead: "كل مشروع له رقم بوث. اختار الفئة، ودوس على أي بوث تشوف صوره كلها.",
+    all: "الكل", kinds: { booth: "بوثات", event: "فعاليات", car: "عرض سيارات", beach: "بيتش", brand: "مساحات براند" },
     kind1: { booth: "بوث معرض", event: "فعالية", car: "عرض سيارات", beach: "بيتش وفنيو", brand: "مساحة براند" },
-    views: n => `${n} صور`,
-    aboutEyebrow: "عن الاستوديو", aboutTitle: "تصميم يوقّف الناس.",
-    aboutBig: "إحنا ODD، ستوديو بيصمم بوثات المعارض والفعاليات بفكر مختلف، بس دايمًا في الصميم.",
-    aboutP1: "البوث عنده ثواني قليلة يوقّف واحد ماشي في صالة المعرض. علشان كده بنصمم أشكال جريئة، وبراندينج واضح، وإضاءة بتشد الناس لجوه.",
-    aboutP2: "كل مشروع بيتسلّم ريندرز ثري دي كاملة وأنيميشن ووك ثرو، جاهز للعميل يوافق عليه ولفريق التنفيذ يبني منه.",
-    aboutBadge: "مصر · متاحين للشغل",
-    procEyebrow: "إزاي بنشتغل", procTitle: "من الفكرة لحد الريندر.",
-    procLead: "خطوات واضحة بتخلّي العميل شايف البوث قبل ما يتبني.",
-    procBigLabel: "مشروع على بيهانس",
-    p1t: "الفكرة", p1d: "بنفهم البراند والمساحة والجمهور، ونطلع بفكرة تخلّي البوث مختلف عن اللي جنبه.",
-    p2t: "التصميم ثري دي", p2d: "بنبني البوث بالمقاسات الحقيقية، بالخامات والإضاءة وأماكن الشاشات واللوجوهات.",
-    p3t: "ريندر وأنيميشن", p3d: "ريندرز من كل الزوايا وفيديو ووك ثرو بيوضح التجربة كاملة قبل التنفيذ.",
-    svcEyebrow: "خدماتنا", svcTitle: "بنقدّم إيه؟", svcLead: "من بوث صغير في معرض لحد إطلاق عربية كامل.",
+    imgs: n => `${n} صور`, view: "شوف",
+    studioTag: "الاستوديو",
+    statement: "إحنا <span class='pill-word'>ODD</span>. بنصمم البوث اللي الناس <span class='d-word'>متقدرش</span> تعدّي من جنبه.",
+    stats: [["مشروع", "projects"], ["ريندر", "renders"], ["بوث معرض", "booth"], ["فعالية", "event"]],
+    studioP: "البوث عنده ثواني قليلة يلفت نظر واحد ماشي في المعرض. علشان كده بنشتغل بأشكال جريئة، وبراندينج واضح، وإضاءة بتشد الناس لجوه، وبنسلّم كل مشروع ريندرز ثري دي كاملة جاهزة للتنفيذ.",
+    svcTag: "الخدمات", svcTitle: "بنعمل <span class='r'>إيه</span>؟",
     svc: [
-      ["بوثات المعارض", "بوثات بأي مساحة، من الكاونتر الصغير لحد الآيلاند بوث، بهوية البراند بالكامل."],
-      ["الفعاليات والإطلاقات", "مسارح وكوشات وديكور فعاليات وحفلات إطلاق منتجات وبوب أب."],
-      ["عرض السيارات", "منصات عرض وإطلاق سيارات بإضاءة وشاشات بتبرز كل تفصيلة في العربية."],
-      ["البيتش والفنيوز", "تصميم أماكن الساحل والبيتش كلوب والأماكن المفتوحة بأسلوب يلفت."],
-      ["ريندرز وأنيميشن", "ريندرز ثري دي واقعية وفيديوهات ووك ثرو للعرض على العميل والسوشيال."],
+      ["بوثات المعارض", "من كاونتر صغير لحد آيلاند بوث كامل، بهوية البراند في كل تفصيلة.", "booth"],
+      ["الفعاليات والإطلاقات", "مسارح، ديكور فعاليات، بوب أب، وحفلات إطلاق منتجات.", "event"],
+      ["عرض السيارات", "منصات عرض وإطلاق بإضاءة وشاشات بتبيّن كل تفصيلة في العربية.", "car"],
+      ["البيتش والفنيوز", "أماكن الساحل والبيتش كلوب والمساحات المفتوحة بشكل يتفتكر.", "beach"],
+      ["ريندرز ثري دي", "ريندرز واقعية من كل الزوايا للعرض على العميل والسوشيال.", "brand"],
     ],
-    ctEyebrow: "تواصل", ctTitle: "عندك فكرة غريبة؟",
-    ctLead: "قولنا على المعرض أو الفعالية الجاية، وإحنا نحوّلها لمساحة الناس متقدرش تعدّي من جنبها.",
-    ctBehance: "ابعتلنا على بيهانس ↗", ctWhats: "كلمنا واتساب", ctMail: "ابعتلنا إيميل", ctInsta: "إنستجرام",
-    close: "إغلاق ✕", next: "المشروع اللي بعده ←",
-    filtersLabel: "تصفية المشاريع",
+    ctTag: "تواصل", ctLine: "عندك معرض أو فعالية جاية؟", ctSub: "احكيلنا عن المساحة والبراند، وإحنا نرجعلك بفكرة مختلفة.",
+    ctBehance: "ابعتلنا على بيهانس", ctWhats: "واتساب", ctMail: "إيميل", ctInsta: "إنستجرام",
+    close: "إغلاق ✕", nextP: "المشروع اللي بعده", egypt: "مصر",
   },
   en: {
-    topAvail: "Open for new projects — let's work together →",
-    topServices: "Exhibition booths · Events · Car displays · Beach venues · 3D",
-    navWork: "Work", navAbout: "Studio", navProcess: "Process", navServices: "Services", navContact: "Contact", navCta: "Contact us",
-    heroChip: "projects · booth & event design studio",
-    heroLead: "A design studio in Egypt that turns brands into spaces you can spot from across the hall: exhibition booths, launches and events, and car displays.",
-    heroWork: "See our work", heroBehance: "Message us on Behance", heroWhats: "WhatsApp us",
-    hubBooth: "Booths", hubEvent: "Events", hubAuto: "Cars", hub3d: "Renders",
-    marquee: ["Exhibition booths", "Events & launches", "Car displays", "Beach & venues", "3D renders", "Walkthrough animation"],
-    workEyebrow: "Our work", workTitle: "Projects designed at ODD",
-    workLead: "Booths and events for brands like Pepsi, Samsung, Hyundai and CIB. Open any project to see all of its renders.",
-    all: "All",
-    kinds: { booth: "Booths", event: "Events", car: "Car displays", beach: "Beach & venues", brand: "Brand spaces" },
+    navFeat: "Featured", navWork: "Projects", navStudio: "Studio", navSvc: "Services", navCta: "Let's talk", lang: "ع",
+    heroIntro: "A design studio that turns brands into booths and events you can spot from across the hall.",
+    heroLoc: "Egypt · Open for new projects",
+    heroAr: "Weird ideas, <b>perfectly</b> built.",
+    heroWork: "See the projects", heroTalk: "Talk to us", scroll: "Scroll",
+    tapeB: ["Exhibition booths", "Events & launches", "Car displays", "Beach & venues", "3D renders"],
+    featTag: "Featured", featTitle: "Work that <span class='r'>stops</span> people",
+    workTag: "All projects", workTitle: "The expo floor", workLead: "Every project has a stand number. Pick a category, then open any stand to see all of its renders.",
+    all: "All", kinds: { booth: "Booths", event: "Events", car: "Car displays", beach: "Beach", brand: "Brand spaces" },
     kind1: { booth: "Exhibition booth", event: "Event", car: "Car display", beach: "Beach venue", brand: "Brand space" },
-    views: n => `${n} images`,
-    aboutEyebrow: "The studio", aboutTitle: "Design that stops people.",
-    aboutBig: "We are ODD, a studio that designs exhibition booths and events with odd thinking and on point results.",
-    aboutP1: "A booth has a few seconds to stop someone walking down an exhibition hall. So we design bold forms, clear branding and light that pulls people in.",
-    aboutP2: "Every project is delivered as full 3D renders and a walkthrough animation, ready for the client to approve and the build team to work from.",
-    aboutBadge: "Egypt · Open for work",
-    procEyebrow: "Process", procTitle: "From idea to render.",
-    procLead: "Clear steps that let the client see the booth before it is built.",
-    procBigLabel: "projects on Behance",
-    p1t: "Concept", p1d: "We learn the brand, the space and the audience, then find the idea that sets the booth apart from its neighbours.",
-    p2t: "3D design", p2d: "We build the booth at real dimensions, with materials, lighting, screens and logo placement.",
-    p3t: "Renders & animation", p3d: "Renders from every angle and a walkthrough video that shows the full experience before production.",
-    svcEyebrow: "Services", svcTitle: "What we do", svcLead: "From a small booth at a fair to a full car launch.",
+    imgs: n => `${n} images`, view: "View",
+    studioTag: "The studio",
+    statement: "We are <span class='pill-word'>ODD</span>. We design the booth nobody can <span class='d-word'>walk past</span>.",
+    stats: [["projects", "projects"], ["renders", "renders"], ["booths", "booth"], ["events", "event"]],
+    studioP: "A booth has a few seconds to catch someone walking down an exhibition hall. So we work with bold forms, clear branding and light that pulls people in, and every project is delivered as full 3D renders, ready to build.",
+    svcTag: "Services", svcTitle: "What we <span class='r'>do</span>",
     svc: [
-      ["Exhibition booths", "Booths of any size, from a single counter to an island stand, fully in the brand's identity."],
-      ["Events & launches", "Stages, event décor, product launches and pop-ups."],
-      ["Car displays", "Car display and launch platforms with lighting and screens that show off every detail."],
-      ["Beach & venues", "North Coast beach clubs and outdoor venues that people remember."],
-      ["Renders & animation", "Realistic 3D renders and walkthrough videos for client pitches and social media."],
+      ["Exhibition booths", "From a single counter to a full island stand, with the brand in every detail.", "booth"],
+      ["Events & launches", "Stages, event décor, pop-ups and product launches.", "event"],
+      ["Car displays", "Display and launch platforms with light and screens that show every detail of the car.", "car"],
+      ["Beach & venues", "Beach clubs and outdoor spaces people remember.", "beach"],
+      ["3D renders", "Realistic renders from every angle, for client pitches and social media.", "brand"],
     ],
-    ctEyebrow: "Contact", ctTitle: "Got an odd idea?",
-    ctLead: "Tell us about your next exhibition or event, and we'll turn it into a space nobody walks past.",
-    ctBehance: "Message us on Behance ↗", ctWhats: "WhatsApp us", ctMail: "Email us", ctInsta: "Instagram",
-    close: "Close ✕", next: "Next project →",
-    filtersLabel: "Filter projects",
-  }
+    ctTag: "Contact", ctLine: "Got an exhibition or event coming up?", ctSub: "Tell us about the space and the brand, and we'll come back with an idea nobody else would pitch.",
+    ctBehance: "Message us on Behance", ctWhats: "WhatsApp", ctMail: "Email", ctInsta: "Instagram",
+    close: "Close ✕", nextP: "Next project", egypt: "Egypt",
+  },
 };
 
-const KINDS = [
-  ["booth", t => /booth/i.test(t)],
-  ["car", t => /car display/i.test(t)],
-  ["event", t => /event|ramadan/i.test(t)],
-  ["beach", t => /beach/i.test(t)],
-  ["brand", () => true],
-];
+/* ---------- Data prep ---------- */
+const KINDS = [["booth", t => /booth/i.test(t)], ["car", t => /car display/i.test(t)], ["event", t => /event|ramadan/i.test(t)], ["beach", t => /beach/i.test(t)], ["brand", () => true]];
+const ZONE = { booth: "A", event: "B", car: "C", beach: "D", brand: "E" };
 PROJECTS.forEach((p, i) => {
   p.kind = KINDS.find(([, test]) => test(p.title))[0];
-  p.cover = p.media.find(m => m.type === "image") || p.media[0];
-  p.n = String(i + 1).padStart(2, "0");
+  p.stand = ZONE[p.kind] + "-" + String(i + 1).padStart(2, "0");
 });
+const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
+const featured = FEATURED.map(s => bySlug[s]).filter(Boolean);
 const count = k => PROJECTS.filter(p => p.kind === k).length;
+const totalImgs = PROJECTS.reduce((n, p) => n + p.media.length, 0);
+const brands = [...new Set(PROJECTS.map(p => p.title
+  .replace(/\s+(Booth|Car display|Pop-Up Event|Launching Event|Bus Reveal Event|Event|Beach|Ramadan 2026|2026)$/i, "")))];
 
-let lang = "ar";
-try { lang = localStorage.getItem("odd-lang") || "ar"; } catch (e) {}
-let active = "all";
 const $ = id => document.getElementById(id);
+let lang = "ar"; try { lang = localStorage.getItem("odd-lang") || "ar"; } catch (e) {}
+let filter = "all", cur = null, lastFocus = null, stripDragged = false;
 
-function applyLang() {
+/* ---------- Renders ---------- */
+const tapeHTML = items => items.map(s => `<span>${s}</span>`).join("");
+$("tapeA").innerHTML = $("tapeA2").innerHTML = tapeHTML(brands);
+
+function renderStrip() {
   const t = T[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("filters").setAttribute("aria-label", t.filtersLabel);
-  $("vClose").textContent = t.close;
-
-  // hero secondary CTA: WhatsApp if set, else Behance
-  const hc = $("heroContact");
-  if (CONTACT.whatsapp) { hc.href = "https://wa.me/" + CONTACT.whatsapp; hc.textContent = t.heroWhats; }
-  else { hc.href = CONTACT.behance; hc.textContent = t.heroBehance; }
-
-  const m = t.marquee.map(s => `<span>${s}</span>`).join("");
-  $("marquee").innerHTML = m + m + m + m;
-
-  $("split").innerHTML = ["booth", "event", "car", "beach"].map(k => `<div><span>${t.kinds[k]}</span><b>${count(k)}</b></div>`).join("");
-  $("svc").innerHTML = t.svc.map((s, i) => `<div class="svc-row rv in"><span class="n">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
-
-  const ct = [`<a class="btn red" href="${CONTACT.behance}" target="_blank" rel="noopener">${t.ctBehance}</a>`];
-  if (CONTACT.whatsapp) ct.push(`<a class="btn" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t.ctWhats}</a>`);
-  if (CONTACT.email) ct.push(`<a class="btn" href="mailto:${CONTACT.email}">${t.ctMail}</a>`);
-  if (CONTACT.instagram) ct.push(`<a class="btn" href="${CONTACT.instagram}" target="_blank" rel="noopener">${t.ctInsta}</a>`);
-  $("ctRow").innerHTML = ct.join("");
-
-  renderFilters(); renderGrid();
-  if (!$("viewer").hidden) route();
+  $("strip").innerHTML = featured.map(p => `
+    <button class="feat" type="button" data-slug="${p.slug}" data-cursor="${t.view}" aria-label="${p.title}">
+      <img src="${THUMB + p.slug}.webp" alt="" loading="lazy" draggable="false">
+      <span class="f-info"><h3>${p.title}</h3><span class="stand">${t.kind1[p.kind]}</span></span>
+    </button>`).join("");
 }
-
 function renderFilters() {
   const t = T[lang];
   $("filters").innerHTML = [["all", t.all, PROJECTS.length], ...KINDS.map(([k]) => [k, t.kinds[k], count(k)])]
-    .filter(([, , n]) => n > 0)
-    .map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === active}">${l}<span>${n}</span></button>`).join("");
+    .filter(([, , n]) => n).map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === filter}">${l}<sup>${n}</sup></button>`).join("");
 }
 function renderGrid() {
   const t = T[lang];
-  const list = PROJECTS.filter(p => active === "all" || p.kind === active);
-  $("grid").innerHTML = list.map((p, i) => `
-    <button class="card${i === 0 ? " big" : ""}" type="button" data-slug="${p.slug}" aria-label="${p.title}">
-      <img src="assets/thumbs/${p.slug}.webp" alt="" loading="${i < 4 ? "eager" : "lazy"}" width="800" height="${Math.round(800 * p.cover.h / p.cover.w)}">
-      <span class="num">${p.n}</span>
-      <span class="info"><h3>${p.title}</h3><span class="kind">${t.kind1[p.kind]} · ${t.views(p.media.length)}</span></span>
-    </button>`).join("");
+  const list = PROJECTS.filter(p => filter === "all" || p.kind === filter);
+  $("grid").innerHTML = list.map((p, i) => {
+    const cls = i % 9 === 0 ? " wide" : i % 9 === 5 ? " tall" : "";
+    return `<button class="card${cls}" type="button" data-slug="${p.slug}" data-cursor="${t.view}" aria-label="${p.title}">
+      <img src="${THUMB + p.slug}.webp" alt="" loading="${i < 6 ? "eager" : "lazy"}">
+      <span class="stand">STAND ${p.stand}</span>
+      <span class="c-info"><h3>${p.title}</h3><span class="meta">${t.kind1[p.kind]} · <b>${t.imgs(p.media.length)}</b></span></span>
+    </button>`;
+  }).join("");
 }
-$("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  active = b.dataset.k; renderFilters(); renderGrid();
-});
-$("grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) location.hash = "p-" + c.dataset.slug; });
-document.querySelector(".lang").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || b.dataset.lang === lang) return;
-  lang = b.dataset.lang; try { localStorage.setItem("odd-lang", lang); } catch (err) {}
+function renderStats() {
+  const t = T[lang];
+  const val = { projects: PROJECTS.length, renders: totalImgs, booth: count("booth"), event: count("event") };
+  $("stats").innerHTML = t.stats.map(([label, key]) => `<div class="stat"><b data-to="${val[key]}">${val[key]}</b><span>${label}</span></div>`).join("");
+}
+function renderSvc() {
+  $("svc").innerHTML = T[lang].svc.map(([h, d, k], i) => `<div class="svc-row" data-kind="${k}"><span class="n">0${i + 1}</span><h3>${h}</h3><p>${d}</p></div>`).join("");
+}
+function renderContact() {
+  const t = T[lang], arr = `<span class="arr">→</span>`;
+  const b = [`<a class="btn red" href="${CONTACT.behance}" target="_blank" rel="noopener">${t.ctBehance} ${arr}</a>`];
+  if (CONTACT.whatsapp) b.push(`<a class="btn" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t.ctWhats}</a>`);
+  if (CONTACT.email) b.push(`<a class="btn" href="mailto:${CONTACT.email}">${t.ctMail}</a>`);
+  if (CONTACT.instagram) b.push(`<a class="btn" href="${CONTACT.instagram}" target="_blank" rel="noopener">${t.ctInsta}</a>`);
+  $("ctRow").innerHTML = b.join("");
+}
+function applyLang() {
+  const t = T[lang], root = document.documentElement;
+  root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => { if (typeof t[el.dataset.t] === "string") el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll("[data-h]").forEach(el => { el.innerHTML = t[el.dataset.h]; });
+  $("lang").textContent = t.lang; $("lang").setAttribute("aria-label", lang === "ar" ? "English" : "العربية");
+  $("filters").setAttribute("aria-label", t.workTag);
+  $("lbClose").textContent = t.close; $("lbNextP").textContent = t.nextP + " →";
+  $("tapeB").innerHTML = $("tapeB2").innerHTML = tapeHTML(t.tapeB);
+  renderStrip(); renderFilters(); renderGrid(); renderStats(); renderSvc(); renderContact();
+  if (cur) { $("lbKind").textContent = t.kind1[cur.p.kind]; }
+}
+$("lang").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("odd-lang", lang); } catch (e) {}
   applyLang();
 });
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.k; renderFilters(); renderGrid();
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest(".card, .feat");
+  if (c && !stripDragged) location.hash = "p-" + c.dataset.slug;
+});
 
-// Static numbers + about image
-$("chipNum").textContent = PROJECTS.length + "+";
-$("procBig").innerHTML = PROJECTS.length + "<sup>+</sup>";
-const aboutP = PROJECTS.find(p => p.slug === "pepsi-booth") || PROJECTS[0];
-const aboutM = aboutP.media.filter(m => m.type === "image")[1] || aboutP.cover;
-$("aboutImg").src = BASE + aboutM.src;
-
-/* ---------- Viewer ---------- */
-const viewer = $("viewer"), vMedia = $("vMedia");
-let lastFocus = null;
-
-function openProject(slug) {
-  const i = PROJECTS.findIndex(p => p.slug === slug);
-  if (i < 0) return closeProject(true);
-  const t = T[lang], p = PROJECTS[i], nx = PROJECTS[(i + 1) % PROJECTS.length];
-  if (viewer.hidden) lastFocus = document.activeElement;
-  $("vNum").textContent = p.n; $("vTitle").textContent = p.title; $("vKind").textContent = t.kind1[p.kind];
-  $("vBe").href = p.behance;
-  vMedia.innerHTML = p.media.map((m, k) => `<img src="${BASE + m.src}" alt="${p.title} — ${k + 1}" loading="${k < 2 ? "eager" : "lazy"}" decoding="async" width="${m.w}" height="${m.h}">`).join("") +
-    `<button class="next" type="button" data-slug="${nx.slug}"><span>${t.next}</span><strong>${nx.title}</strong></button>`;
-  viewer.hidden = false; viewer.scrollTop = 0; document.body.classList.add("locked");
-  $("vClose").focus({ preventScroll: true });
-}
-function closeProject(fromHash) {
-  if (viewer.hidden) return;
-  vMedia.innerHTML = ""; viewer.hidden = true; document.body.classList.remove("locked");
-  if (!fromHash && location.hash.startsWith("#p-")) history.pushState(null, "", "#work");
-  lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
-}
-vMedia.addEventListener("click", e => { const n = e.target.closest(".next"); if (n) location.hash = "p-" + n.dataset.slug; });
-$("vClose").addEventListener("click", () => closeProject(false));
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeProject(false); });
-function route() {
-  const h = location.hash.slice(1);
-  if (h.startsWith("p-")) openProject(h.slice(2)); else closeProject(true);
-}
-window.addEventListener("hashchange", route);
-
-/* ---------- Reveal ---------- */
-function setupReveal() {
-  if (!("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("js");
-  const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".rv:not(.in)").forEach(el => ro.observe(el));
-}
-
-/* ---------- Loader ---------- */
-(function loader() {
-  const L = $("loader"), bar = $("lbar"), num = $("lnum"), pct = $("lpct");
-  let p = 0, loaded = false, start = performance.now();
-  const imgs = [...document.querySelectorAll("#grid img")].slice(0, 4);
-  let ready = 0; const need = imgs.length;
-  imgs.forEach(im => { if (im.complete) ready++; else { im.addEventListener("load", () => ready++); im.addEventListener("error", () => ready++); } });
-  function tick(now) {
-    const target = Math.min(100, ((now - start) / 1400) * 70 + (need ? ready / need : 1) * 30);
-    p += (target - p) * .12; if (target >= 99.5 && p > 99) p = 100;
-    const v = Math.round(p);
-    bar.style.width = v + "%"; num.textContent = String(v).padStart(3, "0"); pct.textContent = v;
-    if (v >= 100 || now - start > 6000) {
-      L.classList.add("done"); document.body.classList.remove("locked"); route();
-      return;
-    }
-    requestAnimationFrame(tick);
-  }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { L.classList.add("done"); document.body.classList.remove("locked"); route(); return; }
-  requestAnimationFrame(tick);
+/* ---------- Hero D-windows ---------- */
+(function heroWindows() {
+  const sets = [featured.filter((_, i) => i % 2 === 0), featured.filter((_, i) => i % 2 === 1)];
+  [["d1", "d1cap"], ["d2", "d2cap"]].forEach(([id, capId], k) => {
+    const box = $(id), cap = $(capId), list = sets[k];
+    const imgs = list.map(p => { const im = new Image(); im.src = THUMB + p.slug + ".webp"; im.alt = ""; box.insertBefore(im, cap); return im; });
+    let i = 0;
+    const show = () => { imgs.forEach((im, j) => im.classList.toggle("on", j === i)); cap.textContent = list[i].title; };
+    show();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { i = (i + 1) % imgs.length; show(); }, 3200 + k * 700);
+  });
 })();
 
+/* ---------- Featured strip: drag + buttons ---------- */
+(function dragStrip() {
+  const strip = $("strip");
+  let down = false, sx = 0, sl = 0;
+  strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; stripDragged = false; sx = e.clientX; sl = strip.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!down) return; const dx = e.clientX - sx;
+    if (Math.abs(dx) > 6) { stripDragged = true; strip.classList.add("drag"); }
+    if (stripDragged) strip.scrollLeft = sl - dx;
+  });
+  addEventListener("pointerup", () => { if (!down) return; down = false; strip.classList.remove("drag"); setTimeout(() => { stripDragged = false; }, 50); });
+  const step = dir => {
+    const w = (strip.querySelector(".feat") || {}).offsetWidth || 600;
+    const rtl = document.documentElement.dir === "rtl";
+    strip.scrollBy({ left: (rtl ? -dir : dir) * (w + 20), behavior: "smooth" });
+  };
+  $("stripNext").addEventListener("click", () => step(1));
+  $("stripPrev").addEventListener("click", () => step(-1));
+})();
+
+/* ---------- Custom cursor + service preview ---------- */
+(function pointerFx() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const c = $("cursor"), ci = $("cursorI"), pv = $("preview"), pvImg = $("previewImg");
+  let x = -100, y = -100, cx = x, cy = y, px = x, py = y;
+  addEventListener("mousemove", e => { x = e.clientX; y = e.clientY; });
+  (function loop() {
+    cx += (x - cx) * .25; cy += (y - cy) * .25; px += (x - px) * .12; py += (y - py) * .12;
+    c.style.transform = `translate(${cx}px, ${cy}px)`;
+    pv.style.left = px + "px"; pv.style.top = py + "px";
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest("[data-cursor]");
+    c.classList.toggle("big", !!t); ci.textContent = t ? t.dataset.cursor : "";
+    const row = e.target.closest(".svc-row");
+    if (row) {
+      if (pv.dataset.k !== row.dataset.kind) {
+        const pool = PROJECTS.filter(p => p.kind === row.dataset.kind);
+        const p = pool[Math.floor(Math.random() * pool.length)] || PROJECTS[0];
+        pvImg.src = THUMB + p.slug + ".webp"; pv.dataset.k = row.dataset.kind;
+      }
+      pv.classList.add("on");
+    } else { pv.classList.remove("on"); pv.dataset.k = ""; }
+  });
+})();
+
+/* ---------- Nav background + counters ---------- */
+addEventListener("scroll", () => $("nav").classList.toggle("solid", scrollY > 40), { passive: true });
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; io.unobserve(en.target);
+    en.target.querySelectorAll("b[data-to]").forEach(b => {
+      const to = +b.dataset.to, t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1400); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }), { threshold: .4 });
+  io.observe($("stats"));
+}
+
+/* ---------- Lightbox ---------- */
+const lb = $("lb"), lbImg = $("lbImg");
+function openProject(slug) {
+  const p = bySlug[slug]; if (!p) return closeProject(true);
+  const t = T[lang];
+  if (lb.hidden) lastFocus = document.activeElement;
+  cur = { p, i: 0 };
+  $("lbStand").textContent = "STAND " + p.stand; $("lbTitle").textContent = p.title; $("lbKind").textContent = t.kind1[p.kind];
+  $("lbBe").href = p.behance;
+  $("lbThumbs").innerHTML = p.media.map((m, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"><img src="${WORK + m.src}" alt="" loading="lazy"></button>`).join("");
+  lb.hidden = false; document.body.classList.add("locked");
+  showImage(0); $("lbClose").focus({ preventScroll: true });
+}
+function showImage(i) {
+  const p = cur.p, n = p.media.length; i = (i + n) % n; cur.i = i;
+  const m = p.media[i];
+  lbImg.src = WORK + m.src; lbImg.alt = `${p.title} — ${i + 1}`;
+  lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
+  $("lbCount").innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}`;
+  $("lbThumbs").querySelectorAll("button").forEach((b, j) => { b.setAttribute("aria-current", j === i); if (j === i) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+  [i + 1, i - 1].forEach(j => { new Image().src = WORK + p.media[(j + n) % n].src; });
+}
+function closeProject(fromHash) {
+  if (lb.hidden) return;
+  lb.hidden = true; cur = null; document.body.classList.remove("locked"); lbImg.removeAttribute("src");
+  if (!fromHash && location.hash.startsWith("#p-")) history.pushState(null, "", location.pathname + location.search + "#work");
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+$("lbPrev").addEventListener("click", () => showImage(cur.i - 1));
+$("lbNext").addEventListener("click", () => showImage(cur.i + 1));
+$("lbThumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showImage(+b.dataset.i); });
+$("lbClose").addEventListener("click", () => closeProject(false));
+$("lbNextP").addEventListener("click", () => {
+  const i = PROJECTS.indexOf(cur.p); location.hash = "p-" + PROJECTS[(i + 1) % PROJECTS.length].slug;
+});
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  const rtl = document.documentElement.dir === "rtl";
+  if (e.key === "Escape") closeProject(false);
+  else if (e.key === "ArrowRight") showImage(cur.i + (rtl ? -1 : 1));
+  else if (e.key === "ArrowLeft") showImage(cur.i + (rtl ? 1 : -1));
+});
+(function swipe() {
+  let sx = null;
+  $("lbStage").addEventListener("pointerdown", e => { if (e.target.closest("button")) return; sx = e.clientX; });
+  $("lbStage").addEventListener("pointerup", e => {
+    if (sx === null) return; const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) < 50) return;
+    const rtl = document.documentElement.dir === "rtl";
+    showImage(cur.i + ((dx < 0) !== rtl ? 1 : -1));
+  });
+})();
+function route() { const h = location.hash.slice(1); if (h.startsWith("p-")) openProject(h.slice(2)); else closeProject(true); }
+addEventListener("hashchange", route);
+
 applyLang();
-setupReveal();
+route();
+setTimeout(() => document.querySelector(".hero").classList.remove("intro"), 1500);
 </script>
 </body>
 </html>
