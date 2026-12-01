@@ -595,7 +595,7 @@ document.addEventListener("click", e => {
     const box = $(id), cap = $(capId), list = sets[k];
     const imgs = list.map(p => { const im = new Image(); im.src = THUMB + p.slug + ".webp"; im.alt = ""; box.insertBefore(im, cap); return im; });
     let i = 0;
-    const show = () => { imgs.forEach((im, j) => im.classList.toggle("on", j === i)); cap.textContent = list[i].title; };
+    const show = () => { imgs.forEach((im, j) => im.classList.toggle("on", j === i)); const n = i; setTimeout(() => { cap.textContent = list[n].title; }, cap.textContent ? 600 : 0); };
     show();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { i = (i + 1) % imgs.length; show(); }, 3200 + k * 700);
   });
