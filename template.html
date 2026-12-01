@@ -156,7 +156,6 @@ html[dir="rtl"] .chip { padding: 7px 16px 7px 8px; }
   box-shadow: 0 0 .5em rgba(255,69,69,.45), inset 0 .04em 0 rgba(255,255,255,.35);
   position: relative; margin-inline-end: .04em;
 }
-.pill-o::after { content: ""; position: absolute; inset: 28% 8% auto auto; width: .12em; height: .12em; border-radius: 50%; background: #fff; opacity: .9; }
 .title .sup { position: absolute; top: .02em; right: -.1em; font-size: .1em; letter-spacing: 0; color: var(--red); font-weight: 500; }
 .title .side {
   position: absolute; left: -.05em; top: 50%; transform: translate(-100%, -50%);
@@ -330,7 +329,8 @@ footer img { height: 16px; width: auto; }
   .title .side { display: none; }
 }
 @media (max-width: 640px) {
-  .topbar .wrap span:last-child { display: none; }
+  .topbar .wrap > span:last-child { display: none; }
+  .tagline { letter-spacing: .12em; font-size: 12px; white-space: nowrap; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .card.big { grid-column: auto; grid-row: auto; }
   .proc-grid { grid-template-columns: minmax(0, 1fr); }
